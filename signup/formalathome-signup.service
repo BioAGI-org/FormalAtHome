@@ -1,0 +1,56 @@
+# Formal@Home early-access list. Install steps are in signup/README.md.
+[Unit]
+Description=Formal@Home early-access sign-up service
+After=network.target
+
+[Service]
+Type=simple
+User=fahsignup
+Group=fahsignup
+# -I ignores PYTHON* variables and the user site folder. Python writes no bytecode here,
+# because the file system is read-only, and stderr goes to journald line by line.
+ExecStart=/usr/bin/python3 -I /opt/formalathome-signup/app.py serve
+Environment=FAH_SIGNUP_HOST=127.0.0.1
+Environment=FAH_SIGNUP_PORT=8090
+Environment=FAH_SIGNUP_DB=/var/lib/formalathome/signups.db
+StateDirectory=formalathome
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=2
+
+# Hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+RemoveIPC=yes
+PrivateUsers=yes
+ProcSubset=pid
+CapabilityBoundingSet=
+# Only Caddy on the same machine talks to it.
+IPAddressAllow=localhost
+IPAddressDeny=any
+MemoryMax=64M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

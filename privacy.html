@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Formal@Home</title>
+<meta name="description" content="What BioAGI-org keeps when you join the Formal@Home early-access list, and how to remove yourself.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7bff'/%3E%3Cstop offset='1' stop-color='%2338d0e6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0f1a'/%3E%3Cpath d='M18 44 L32 18 L46 44 M24 34 H40' stroke='url(%23g)' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav nav-plain" aria-label="Main">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="Formal@Home, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--acc-a)"/><stop offset="1" stop-color="var(--acc-b)"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="url(#bg1)" stroke-width="2"/><path d="M9 22 L16 9 L23 22 M12 17.5 H20" stroke="url(#bg1)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Formal<b>@</b>Home</span>
+    </a>
+    <span class="mock-pill" title="This whole site is a design mockup">Mockup</span>
+    <a class="btn btn-sm ghost nav-cta" href="index.html"><span class="long">Back to the site</span><span class="short">Back</span></a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+<section class="section">
+  <div class="wrap doc">
+    <div class="section-head">
+      <p class="kicker">Privacy</p>
+      <h1>Privacy and the early-access list</h1>
+      <p class="lead">Formal@Home is a design mockup of a project that does not exist yet. The early-access list is the one real part of this site. This page says what happens to the details you give it.</p>
+    </div>
+
+    <div class="panel glass">
+      <h2>Who keeps it</h2>
+      <p>BioAGI-org keeps the list.</p>
+      <!-- Before going live, add one sentence here with a contact email for BioAGI-org. -->
+
+      <h2>What we keep</h2>
+      <ul>
+        <li>Your email address.</li>
+        <li>The option you picked, which is mathematician, agent runner or both.</li>
+        <li>Your answer about fields or papers, if you gave one.</li>
+        <li>The date you joined, the date you last changed your entry, and which version of this note you agreed to.</li>
+      </ul>
+
+      <h2>What we do with it</h2>
+      <p>We use it only to tell you when Formal@Home opens and to understand who is interested. We send you nothing else. We share it with nobody.</p>
+      <p>We keep it because you agreed to it. You can withdraw that agreement at any time with the form below.</p>
+
+      <h2>How long we keep it</h2>
+      <p>We delete the whole list once Formal@Home opens and we have written to you. If that has not happened within two years, we delete the list then.</p>
+
+      <h2>Where it is</h2>
+      <p>The list stays on our own server in the EU, at Hetzner in Helsinki. Hetzner hosts the server. No other service handles the list.</p>
+
+      <h2>What we do not keep</h2>
+      <p>We do not store IP addresses or details about your browser with your sign-up. Our web server keeps no access log, and it removes IP addresses and browser details from its error log.</p>
+      <p>To slow down abuse, the server counts recent requests from each connection. It holds that count in memory in a scrambled form for ten minutes and never writes it to disk.</p>
+      <p>The pages load their fonts from Google Fonts, so Google sees your browser ask for them.</p>
+
+      <h2>Your choices</h2>
+      <p>To change your entry, sign up again with the same address. To remove it, use the form below. You can also complain to the Information Commissioner's Office in the UK or to the data protection authority where you live.</p>
+    </div>
+
+    <div class="panel glass" id="remove">
+      <h2>Remove yourself</h2>
+      <p>Enter the email address you signed up with, and we delete its entry straight away. The reply is the same whether or not the address was on the list, so nobody can use this form to find out who signed up.</p>
+
+      <p class="su-unavail" id="rm-unavail" tabindex="-1" hidden>Removal is not available in this copy of the page. It works only on the live Formal@Home site.</p>
+
+      <form class="su-form" id="remove-form" novalidate>
+        <div class="su-field">
+          <label class="su-label" for="rm-email">Email address</label>
+          <input class="su-input" id="rm-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" required aria-describedby="rm-email-err">
+          <p class="su-err" id="rm-email-err"></p>
+        </div>
+        <div class="su-actions">
+          <button class="btn primary su-submit" type="submit"><span class="su-spin" aria-hidden="true"></span><span class="su-btn-label">Remove me</span></button>
+          <p class="su-status" id="rm-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+
+    <p class="note">This note was last changed on 28 Nov 2026.</p>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="foot-base">Formal@Home is a mockup · <a href="index.html">Back to the site</a></p>
+  </div>
+</footer>
+
+<script src="js/signup.js" defer></script>
+</body>
+</html>

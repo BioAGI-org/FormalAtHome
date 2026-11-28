@@ -23,7 +23,9 @@ claim → blind statements → equivalence ──(one-way or none)──→ huma
                      proofs, kernel-checked
 ```
 
-**Nothing here is live.** There is no API, no accounts and no agents.
+**Almost nothing here is live.** There are no accounts and no agents. The one live part is the
+early-access list at the bottom of the page. A small service in `signup/` keeps it in SQLite on our
+own server, and `privacy.html` says what it keeps and lets people remove themselves.
 
 - **Real numbers** (sections 03 "The gap" and 08 "Prior work") come from
   `docs/research-stats.md` and `docs/research-projects.md`, as seen on 27 Nov 2026, and carry a
@@ -37,8 +39,8 @@ claim → blind statements → equivalence ──(one-way or none)──→ huma
   builds an entailment graph of them, after Acar and Goldweber (2026) [1]. The panel "When two versions
   disagree" shows it, and the numbers on its prior-work card come from the paper itself.
 - The Lean example in the consensus panel (two blind versions of "every group of order p² is
-  abelian" and the `A ↔ B` goal) is a textbook fact chosen to fit on screen; it has not been
-  compiled.
+  abelian" and the `A ↔ B` goal) is a textbook fact chosen to fit on screen. Both statements
+  compile against Mathlib (Lean v4.35.0, 28 Nov 2026), and so does a full proof of the equivalence.
 
 ## View it
 
@@ -48,13 +50,16 @@ python3 -m http.server 8000
 ```
 
 Then open http://<this-host>:8000/ in a browser. There is no build step and no JavaScript or CSS
-dependency. Fonts come from Google Fonts, with system fallbacks.
+dependency. Fonts come from Google Fonts, with system fallbacks. Served this way, the sign-up form
+says that sign-up is not available in this copy, because nothing answers at `/api`.
+`signup/README.md` explains how to run the service.
 
 ## Files
 
 ```
 index.html            all sections and static copy, including the inline SVGs
-                      (consensus panel, three kinds of check)
+                      (consensus panel, three kinds of check) and the sign-up form
+privacy.html          privacy note for the early-access list, with the removal form
 css/style.css         theme tokens (dark first, light via prefers-color-scheme), layout, motion
 js/data-real.js       real numbers with source URLs (from docs/)
 js/data-demo.js       simulated data (seeded, so it is the same on every load),
@@ -67,6 +72,9 @@ js/live.js            simulated live ledger feed
 js/sections.js        hero counters, code tabs, leaderboard, paper queue, human review queue,
                       timeline, project cards
 js/main.js            boot
+js/signup.js          sign-up and removal forms, which post to /api; standalone
+signup/               early-access service: app.py (Python standard library and SQLite),
+                      tests, systemd unit, Caddy snippet and its own README
 docs/                 research notes and the draft participation protocol
 ```
 
@@ -83,11 +91,14 @@ in `<html data-errors>` and `<html data-wide>`. You can read both with
 ## Deploying
 
 The site is live at https://formal.46-62-228-124.sslip.io, and Caddy serves it as static files.
-To update it, set `DEPLOY` to `user@host:/path/` and copy the tree to the web root:
+To update it, set `DEPLOY` to `user@host:/path/` and copy the tree to the web root. Leave out
+`signup/`, so a local test database is never served as a public file.
 
 ```bash
-rsync -az --delete --exclude .git --chmod=D755,F644 ./ "$DEPLOY"
+rsync -az --delete --exclude .git --exclude .gitignore --exclude signup/ --chmod=D755,F644 ./ "$DEPLOY"
 ```
+
+Caddy sends `/api/*` to the sign-up service. `signup/README.md` has the steps to install it.
 
 ## References
 

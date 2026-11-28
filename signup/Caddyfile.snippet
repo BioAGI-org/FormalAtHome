@@ -1,0 +1,47 @@
+# Two changes to /etc/caddy/Caddyfile.
+#
+# 1. The global options block, which must be the first block in the file. If the file
+#    already starts with one, add the "log default" part to it instead of a second block.
+#    Caddy has no access log unless a site asks for one, but its error log records the
+#    visitor's IP address and request headers, for example when the sign-up service is
+#    down and Caddy answers 502. This filter deletes those fields from every Caddy log
+#    entry, for all sites on the server, and keeps the rest of each error.
+
+{
+	log default {
+		format filter {
+			wrap json
+			fields {
+				request>remote_ip delete
+				request>remote_port delete
+				request>client_ip delete
+				request>headers delete
+			}
+		}
+	}
+}
+
+# 2. Inside the existing Formal@Home site block. Keep the site address line and the root
+#    path you already use. The two handle blocks are exclusive: /api/* goes to the
+#    sign-up service, and everything else is served as static files as before.
+
+formal.example.org {
+	handle /api/* {
+		request_body {
+			max_size 4KB
+		}
+		reverse_proxy 127.0.0.1:8090 {
+			# Read the whole body before calling the service, so a client that sends
+			# one byte at a time ties up Caddy, which copes, rather than the service.
+			request_buffers 4KB
+		}
+	}
+
+	handle {
+		root * /var/www/formalathome
+		file_server
+	}
+}
+
+# Do not add a "log" directive to this site block. It would turn on an access log, which
+# stores every visitor's IP address, and the privacy note says we do not keep them.
