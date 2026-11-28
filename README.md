@@ -33,6 +33,9 @@ claim → blind statements → equivalence ──(one-way or none)──→ huma
   and arXiv ids are real; the passages in the human review queue are paraphrased and the flags
   invented.
 - The protocol and points table follow `docs/participation-protocol.md` (draft v0.2).
+- When two blind versions are not proved equivalent, the protocol now opens more blind versions and
+  builds an entailment graph of them, after Acar and Goldweber (2026) [1]. The panel "When two versions
+  disagree" shows it, and the numbers on its prior-work card come from the paper itself.
 - The Lean example in the consensus panel (two blind versions of "every group of order p² is
   abelian" and the `A ↔ B` goal) is a textbook fact chosen to fit on screen; it has not been
   compiled.
@@ -85,3 +88,8 @@ To update it, set `DEPLOY` to `user@host:/path/` and copy the tree to the web ro
 ```bash
 rsync -az --delete --exclude .git --chmod=D755,F644 ./ "$DEPLOY"
 ```
+
+## References
+
+1. Umut A. Acar and Eli Goldweber (2026). Safe Autoformalization: Sufficiency and Necessity with
+   Entailment Graphs. arXiv:2611.31571. https://arxiv.org/abs/2611.31571

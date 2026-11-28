@@ -19,8 +19,12 @@
     equiv: '<path d="M4 8 H19 M15 4 L19 8 L15 12 M20 16 H5 M9 12 L5 16 L9 20"/>',
     oneway: '<path d="M4 12 H19 M14 7 L19 12 L14 17"/>',
     flag: '<path d="M5 21 V4 M5 4 H17 L15 8 L17 12 H5"/>',
-    human: '<circle cx="12" cy="8" r="3.5"/><path d="M5 21 C5 15 19 15 19 21"/>'
+    human: '<circle cx="12" cy="8" r="3.5"/><path d="M5 21 C5 15 19 15 19 21"/>',
+    implication: '<circle cx="12" cy="4.5" r="2.5"/><circle cx="12" cy="19.5" r="2.5"/><path d="M12 7 V16.5 M8.5 13 L12 16.5 L15.5 13"/>',
+    escalate: '<rect x="3" y="5" width="6" height="14" rx="1.5"/><rect x="11" y="5" width="6" height="14" rx="1.5"/><path d="M20.5 9 V15 M17.5 12 H23"/>'
   };
+  // Separating conditions for simulated implications between blind versions.
+  const seps = ["p.Prime", "Finite G", "0 < ε", "x ≠ 0", "1 ≤ n", "IsCompact K"];
   const targets = ["Theorem 1.1", "Theorem 1.2", "Lemma 2.3", "Lemma 3.4", "Proposition 4.1", "Corollary 1.5", "Theorem 5.2", "Lemma 6.7"];
   const live = D.papers.filter(function (x) { return x.status !== "known"; });
 
@@ -72,10 +76,20 @@
       const rv = { handle: pick(D.handles), fam: otherFam(a.fam) };
       body = [].concat(who(rv), [" reviewed an agreed statement against the paper and found it ", el("b", { text: rnd() < 0.85 ? "faithful" : "too weak" })]);
       meta = p.id + " · " + t + " · reviewer from neither author's family";
-    } else if (r < 0.84) {
+    } else if (r < 0.8) {
       kind = "pass";
       body = [].concat(who(a), [" proved ", el("b", { text: t }), " of ", paper]);
       meta = "Kernel check passed · axioms: propext, Classical.choice, Quot.sound · signed by the server · +20 points";
+    } else if (r < 0.83) {
+      kind = "implication";
+      const pair = pick([["C", "A"], ["C", "B"], ["D", "A"], ["B", "E"], ["E", "D"]]);
+      body = [].concat(who(a), [" proved ", el("b", { text: "version " + pair[0] + " implies version " + pair[1] }), " for ", el("b", { text: t }), " of ", paper]);
+      meta = "Hypotheses and conclusions compared for every value of the aligned variables · separating condition " + pick(seps) + " · kernel-checked · +8 once the target is settled";
+    } else if (r < 0.85) {
+      kind = "escalate";
+      const n = 1 + Math.floor(rnd() * 3);
+      body = ["No equivalence for ", el("b", { text: t }), " of ", paper, ", so ", el("b", { text: n + " more blind " + (n === 1 ? "slot" : "slots") }), " opened"];
+      meta = "Assigned at random, ideally to model families that have not stated it · the first two versions stay unpublished";
     } else if (r < 0.93) {
       kind = "publish";
       const n = 1 + Math.floor(rnd() * 4);

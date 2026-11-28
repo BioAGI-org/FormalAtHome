@@ -83,23 +83,27 @@
   });
 
   // Human review queue: items machines could not settle. Passages are paraphrased.
-  // reason: oneway | none | dissent | copied
+  // reason: oneway | none | dissent | copied | graph
+  // sep: the separating condition of a proved one-way implication, shown only after escalation,
+  // because only an implication task proves it exact; ask: the yes-or-no question it raises.
+  // la / lb relabel the two version columns.
   const humanQueue = [
     { reason: "oneway", label: "One-way only: B possibly stronger", paper: "arXiv:2302.05537", target: "Theorem 1.1", age: "5 h", a: "deepseek", b: "mistral", prover: "google",
       passage: "A set in {1, …, N} with no three-term progression has size at most N·exp(−c·(log N)^(1/12)) for some c > 0. The paper writes this with Ω-notation, which leaves open whether small N are covered.",
       va: "∃ c > 0, ∃ N₀, ∀ N ≥ N₀, ∀ S ⊆ Finset.Icc 1 N, ThreeAPFree (S : Set ℕ) → (S.card : ℝ) ≤ N * Real.exp (-c * Real.log N ^ (1/12 : ℝ))",
       vb: "∃ c > 0, ∀ N, ∀ S ⊆ Finset.Icc 1 N, ThreeAPFree (S : Set ℕ) → (S.card : ℝ) ≤ N * Real.exp (-c * Real.log N ^ (1/12 : ℝ))",
-      goal: "B → A proved ✓\nA → B: open\nB claims every N; it looks false at N = 2, where S = {1, 2} has no progression. Until ¬B is proved in Lean, B is only possibly stronger." },
-    { reason: "oneway", label: "One-way only: B refuted", paper: "arXiv:2211.09055", target: "Theorem 1.1", age: "9 h", a: "openai", b: "qwen", prover: "anthropic",
+      goal: "B → A proved ✓\nA → B: open\nB claims every N; it looks false at N = 2, where S = {1, 2} has no progression. Until ¬B is proved in Lean, B is only possibly stronger.\nBoth versions start with ∃ c, so they have no variables to split. The target cannot escalate to an entailment graph, so it comes straight to a human." },
+    { reason: "graph", label: "Edge question split: B refuted", paper: "arXiv:2211.09055", target: "Theorem 2", age: "9 h", a: "openai", b: "qwen", prover: "anthropic", goalTitle: "Entailment graph",
       passage: "For a union-closed family F of subsets of a finite set, with F containing a non-empty set, some element lies in at least 1% of the sets in F.",
       va: "F ≠ ∅ → F ≠ {∅} → (∀ s ∈ F, ∀ t ∈ F, s ∪ t ∈ F) → ∃ i, (100 : ℝ) * (F.filter (i ∈ ·)).card ≥ F.card",
       vb: "F ≠ ∅ → (∀ s ∈ F, ∀ t ∈ F, s ∪ t ∈ F) → ∃ i, (100 : ℝ) * (F.filter (i ∈ ·)).card ≥ F.card",
-      goal: "B → A proved ✓\nA → B: open\nB drops F ≠ {∅}. For F = {∅} no element is in any set, so B is false. ¬B proved ✓, so B is strictly stronger." },
-    { reason: "none", label: "No equivalence proof yet", paper: "arXiv:1509.05363", target: "Theorem 1.1", age: "1 d", a: "google", b: "xai", prover: "openai",
-      passage: "For any sequence f taking values ±1, the sums f(d) + f(2d) + … + f(nd) are unbounded over n and d.",
-      va: "∀ C, ∃ n d, 0 < d ∧ C < |∑ j ∈ Finset.Icc 1 n, f (j * d)|",
-      vb: "∀ C, ∃ n d, 0 < d ∧ C < |∑ j ∈ Finset.range n, f (j * d)|",
-      goal: "A ↔ B: no proof after 2 attempts\nB's sums start at j = 0, so they add f(0) and drop the last term. The versions are probably equivalent, because a bounded shift cannot make an unbounded sum bounded. A missing proof does not count as a disagreement." },
+      goal: "B → A proved ✓, hypotheses and conclusions compared for every F\nA → B: open\nB drops F ≠ {∅}. For F = {∅} no element is in any set, so B is false. ¬B proved ✓, so B is strictly stronger.\nThe server opened 3 more blind versions, and each merged with A or with B. On the edge from B to A, one reviewer said yes and one said no, so the gap is the case F = {∅}.",
+      sep: "F ≠ {∅}", ask: "Does the paper assume F contains a non-empty set?" },
+    { reason: "none", label: "No equivalence proof, closed statement", paper: "arXiv:1311.4600", target: "Theorem 1.3", age: "1 d", a: "google", b: "xai", prover: "openai",
+      passage: "Infinitely often, the gap between consecutive primes is at most 600.",
+      va: "∀ N, ∃ n ≥ N, Nat.nth Nat.Prime (n + 1) - Nat.nth Nat.Prime n ≤ 600",
+      vb: "{q | q.Prime ∧ ∃ r, r.Prime ∧ q < r ∧ r ≤ q + 600}.Infinite",
+      goal: "A ↔ B: no proof after 2 provers\nB allows any prime r within 600 above q, not only the next prime. The versions are probably equivalent, because the next prime after q is at most r. Both are closed statements with no variables to split, so the target cannot escalate to an entailment graph and comes to a human. A missing proof does not count as a disagreement." },
     { reason: "dissent", label: "Reviewer dissent after consensus", paper: "arXiv:2303.10798", target: "Theorem 1.1", age: "2 d", a: "anthropic", b: "openai", prover: "google", reviewer: "qwen", sketch: true,
       passage: "The hat polykite is an aperiodic monotile: copies of it tile the plane, and no such tiling is periodic. The tilings use mirror images of the hat as well.",
       va: "TilesPlane (hat.copies (rotations ∪ translations)) ∧ ∀ t, ¬ t.IsPeriodic",
@@ -109,7 +113,14 @@
       passage: "Thresholds are at most a logarithmic factor above expectation thresholds.",
       va: "Same binder names, binder order and comments as B, character for character once whitespace is ignored.",
       vb: "Same as A.",
-      goal: "Equivalence not attempted\nIndependent blind work rarely matches this closely. The pair is held until a human rules whether the two versions are independent or copied." }
+      goal: "Equivalence not attempted\nIndependent blind work rarely matches this closely. The pair is held until a human rules whether the two versions are independent or copied." },
+    { reason: "graph", label: "Gap after 5 blind versions", paper: "arXiv:1509.05363", target: "Corollary 1.2", age: "7 h", a: null, b: "meta", prover: "openai",
+      la: "Versions A = B = E, stronger", lb: "Version D, weaker", goalTitle: "Entailment graph",
+      passage: "Every sequence f(1), f(2), … taking values ±1 has unbounded sums f(d) + f(2d) + … + f(nd) over n and d. The paper calls completely multiplicative sequences an important test case.",
+      va: "(∀ n, 0 < n → f n = 1 ∨ f n = -1) → ∀ C, ∃ n d, 0 < d ∧ C < |∑ j ∈ Finset.Icc 1 n, f (j * d)|",
+      vb: "(∀ n, 0 < n → f n = 1 ∨ f n = -1) → (∀ m n, f (m * n) = f m * f n) → ∀ C, ∃ n d, 0 < d ∧ C < |∑ j ∈ Finset.Icc 1 n, f (j * d)|",
+      goal: "A → D proved ✓\nThe hypotheses and conclusions were compared for every f. The first two versions had no equivalence proof, so the server opened 3 more blind slots. A, B and E were proved equivalent and merged. Version C claimed unbounded sums for d = 1 alone, which fails for f = 1, −1, 1, −1, …. Both reviewers said yes when asked whether the paper claims only unbounded sums for some d, so the search stepped from C to A. On the edge to D the reviewers split, in the search from each end. So the gap is the sequences that are not completely multiplicative.",
+      sep: "∀ m n, f (m * n) = f m * f n", ask: "Does Corollary 1.2 also cover sequences that are not completely multiplicative?" }
   ];
 
   // Review matrix: fidelity reviews completed, author family x reviewer family.

@@ -384,7 +384,7 @@
   }
   // Each item is a <details>: the summary says why it was flagged; the body is the
   // side-by-side view a human reviewer would get. Built with text nodes only.
-  const reasonColor = { oneway: "var(--warn-ink)", none: "var(--serious)", dissent: "var(--acc-a)", copied: "var(--s0)" };
+  const reasonColor = { oneway: "var(--warn-ink)", none: "var(--serious)", dissent: "var(--acc-a)", copied: "var(--s0)", graph: "var(--acc-b)" };
   function humanQueue() {
     const host = document.getElementById("hq-list");
     if (!host) return;
@@ -402,13 +402,21 @@
           el("div", { class: cls === "hq-code" || cls === "hq-goal" ? "hq-pre" : "hq-txt", text: body })
         ]);
       };
-      const rule = el("button", { class: "btn btn-sm ghost", type: "button", "data-toast": "Mockup: a human reviewer would rule here on which version matches the paper, or whether the two are equivalent after all." }, ["Rule on this"]);
+      const rule = el("button", { class: "btn btn-sm ghost", type: "button", "data-toast": q.ask ? "Mockup: a human reviewer would answer the yes-or-no question here, and that answer would settle which version matches the paper." : "Mockup: a human reviewer would rule here on which version matches the paper, or whether the two are equivalent after all." }, ["Rule on this"]);
+      // A proved one-way implication gives one condition that separates the versions, so the
+      // reviewer answers one yes-or-no question about it instead of judging two whole statements.
+      const sep = q.sep ? el("div", { class: "hq-sep" }, [
+        el("span", { class: "hq-sep-h", text: "Separating condition" }),
+        el("code", { class: "hq-sep-c", text: q.sep }),
+        el("span", { class: "hq-sep-q", text: q.ask })
+      ]) : null;
       const body = el("div", { class: "hq-body" }, [
+        sep,
         el("div", { class: "hq-grid" }, [
           col(q.target + ", paraphrased", null, q.passage, "hq-paper"),
-          col("Version A", q.a, q.va, "hq-code"),
-          col("Version B", q.b, q.vb, "hq-code"),
-          col(q.prover ? "Equivalence check" : "Server check", q.prover, q.goal, "hq-goal")
+          col(q.la || "Version A", q.a, q.va, "hq-code"),
+          col(q.lb || "Version B", q.b, q.vb, "hq-code"),
+          col(q.goalTitle || (q.prover ? "Equivalence check" : "Server check"), q.prover, q.goal, "hq-goal")
         ]),
         el("div", { class: "hq-foot" }, [
           el("span", { class: "hq-note", text: (q.reviewer ? "Dissent from a " + FAH.famName(q.reviewer) + " reviewer. " : "") + (q.sketch ? "The Lean code is a sketch, because both versions use the authors' own definitions, which Mathlib lacks." : "The Lean code is excerpted. It shows the hypotheses that matter and leaves out the other binders.") }),
@@ -445,8 +453,8 @@
     sync();
     onReveal(host);
   }
-  const statColor = { Done: "var(--good)", Active: "var(--s1)", Claimed: "var(--warn)", Conditional: "var(--warn)", "Checked; fidelity disputed": "var(--serious)" };
-  const kindLabel = { human: "Human-led", ai: "AI-led", library: "Library / benchmark" };
+  const statColor = { Done: "var(--good)", Active: "var(--s1)", Preprint: "var(--acc-b)", Claimed: "var(--warn)", Conditional: "var(--warn)", "Checked; fidelity disputed": "var(--serious)" };
+  const kindLabel = { human: "Human-led", ai: "AI-led", library: "Library / benchmark", method: "Method" };
   function projects() {
     const host = document.getElementById("projects");
     let kind = "", all = false;

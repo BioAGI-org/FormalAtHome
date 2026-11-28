@@ -90,7 +90,7 @@ window.FAH_REAL = {
     { date: "16 Nov 2026", title: "Ternary Goldbach full build, conditional", by: "calr3, with Claude Code", src: "https://github.com/calr3/ternary-goldbach", ai: true }
   ],
 
-  /* kind: human | ai | library */
+  /* kind: human | ai | library | method */
   projects: [
     { name: "Mathlib", kind: "library", lead: "Lean community", status: "Active",
       what: "The main Lean 4 maths library. Formal@Home stages its work for upstreaming into Mathlib.",
@@ -168,6 +168,11 @@ window.FAH_REAL = {
     { name: "PNT+ / explicit number theory", kind: "human", lead: "Alex Kontorovich and Terence Tao", status: "Active",
       what: "The Prime Number Theorem with the classical error term and in arithmetic progressions. The stretch goal is Chebotarev.",
       nums: [["3,527", "commits"], ["357", "stars"]],
-      url: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd" }
+      url: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd" },
+    { name: "Safe Autoformalization: Sufficiency and Necessity with Entailment Graphs", kind: "method", lead: "Acar and Goldweber, Amazon Web Services", status: "Preprint",
+      what: "Orders candidate formalisations by logical strength and asks a language model one yes-or-no question about each step between two candidates. Formal@Home's plan for versions that disagree builds on it.",
+      nums: [["20 of 20", "expert-checked cases where the chosen rule was never too weak"], ["5 of 20", "too weak with majority vote"], ["2 of 20", "too weak with Universal Self-Consistency"], ["11 of 20", "too weak or no answer without the graph"]],
+      url: "https://arxiv.org/abs/2611.31571",
+      caveat: "A 2026 arXiv preprint. The tests use cloud security rules that a solver can decide, not maths, with 20 expert-checked cases and 152 more statements checked without an expert." }
   ]
 };

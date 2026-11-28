@@ -102,7 +102,7 @@ main:focus { outline: none; }
 
 .skip { position: fixed; left: -999px; top: 8px; background: var(--bg-2); color: var(--text); border: 1px solid var(--border-hi); box-shadow: var(--shadow); padding: 8px 12px; border-radius: 8px; z-index: 100; }
 .skip:focus { left: 8px; }
-section[id], #mathematicians, #agents, #code, #points, #consensus, #human-queue, .hq-item { scroll-margin-top: calc(var(--nav-h) + 16px); }
+section[id], #mathematicians, #agents, #code, #points, #consensus, #disagree, #human-queue, .hq-item { scroll-margin-top: calc(var(--nav-h) + 16px); }
 
 /* ---------- background aurora ---------- */
 .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
@@ -367,6 +367,8 @@ a.src:hover { color: var(--text); border-color: var(--acc-b); }
 .ev.kind-equiv .ei svg { stroke: var(--good-text); }
 .ev.kind-oneway .ei svg { stroke: var(--warn-ink); }
 .ev.kind-human .ei svg, .ev.kind-sealed .ei svg { stroke: var(--acc-a); }
+.ev.kind-implication .ei svg { stroke: var(--good-text); }
+.ev.kind-escalate .ei svg { stroke: var(--acc-b); }
 .ev .et { font-size: 14px; color: var(--text-2); min-width: 0; overflow-wrap: anywhere; }
 .ev .et b { color: var(--text); font-weight: 600; }
 .ev .et .mono { font-family: var(--mono); font-size: 12.5px; color: var(--text); }
@@ -471,6 +473,48 @@ code.inline { font-size: .86em; padding: 1px 5px; border-radius: 5px; background
 @media (max-width: 760px) { .cons-caveats { grid-template-columns: minmax(0, 1fr); } }
 .caveat { padding: 14px 16px; border-radius: 14px; background: var(--track); border: 1px solid var(--border); font-size: 14px; color: var(--text-2); }
 .caveat b { color: var(--text); display: block; margin-bottom: 2px; }
+/* entailment graph panel: what happens when two versions disagree */
+.eg-panel { margin-top: 20px; }
+.eg-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; margin-top: 8px; align-items: start; }
+@media (max-width: 1020px) { .eg-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+.eg-fig, .eg-text { min-width: 0; }
+.eg-text { padding-top: 14px; }
+.eg-text .outcomes { margin: 0 0 16px; }
+.outcomes .o-acc { --c: var(--acc-b); }
+.eg-svg { width: 100%; max-width: 420px; height: auto; margin: 14px auto 6px; overflow: visible; }
+.eg-svg text { text-anchor: middle; fill: var(--text); font-family: var(--font); font-size: 14px; }
+.eg-svg text.mono { font-family: var(--mono); font-weight: 600; font-size: 14px; }
+.eg-svg text.small { fill: var(--text-2); font-size: 12.5px; font-family: var(--font-math); }
+.eg-svg text.b { font-weight: 700; font-size: 15px; }
+.eg-svg text.tag { fill: var(--muted); font-size: 10.5px; letter-spacing: .12em; font-weight: 600; text-anchor: start; }
+.eg-svg .axis path { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.eg-svg .node rect { fill: var(--surface); stroke: var(--border-hi); }
+.eg-svg .node.merged rect { stroke: color-mix(in srgb, var(--acc-b) 70%, transparent); stroke-width: 1.5; }
+.eg-svg .e, .eg-svg .ah { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.eg-svg .e-ok { stroke: var(--good); }
+.eg-svg .e-open { stroke: var(--warn-ink); }
+.eg-svg .pill rect { fill: var(--surface); stroke-width: 1.5; }
+.eg-svg .p-ok rect { stroke: var(--good); }
+.eg-svg .p-open rect { stroke: var(--warn-ink); }
+.eg-svg .pill text { font-family: var(--mono); font-size: 12.5px; font-weight: 600; }
+.eg-svg .gap .band { fill: color-mix(in srgb, var(--warn) 8%, transparent); stroke: color-mix(in srgb, var(--warn-ink) 70%, transparent); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.eg-svg .gap .glow { fill: color-mix(in srgb, var(--warn) 16%, transparent); opacity: 0; animation: egGlow 8s infinite; }
+@keyframes egGlow { 0%, 44% { opacity: 0; } 50%, 86% { opacity: 1; } 100% { opacity: 0; } }
+.eg-svg .pulses circle { fill: var(--acc-b); filter: drop-shadow(0 0 4px var(--acc-b)); }
+.eg-svg .pulses circle.wp { fill: var(--warn); filter: drop-shadow(0 0 4px var(--warn)); }
+.eg-key { justify-content: center; gap: 6px 18px; margin: 4px 0 0; font-size: 12.5px; }
+.eg-cite { margin-top: 16px; }
+/* Keep the figure beside the longer text column on wide screens. */
+@media (min-width: 1021px) {
+  .eg-fig { position: sticky; top: calc(var(--nav-h) + 16px); }
+  .eg-panel .cons-caveats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* At phone width the SVG scales down to about 0.8, so raise its small labels. */
+@media (max-width: 520px) {
+  .eg-svg text.small { font-size: 15px; }
+  .eg-svg text.tag { font-size: 13px; }
+  .eg-svg .pill text { font-size: 14px; }
+}
 
 .checks { margin: 10px 0 0; padding-left: 18px; color: var(--text-2); font-size: 14px; display: flex; flex-direction: column; gap: 8px; }
 .checks b { color: var(--text); }
@@ -585,6 +629,10 @@ code.inline { font-size: .86em; padding: 1px 5px; border-radius: 5px; background
 .hq-goal .hq-pre::first-line { font-family: var(--mono); color: var(--text); font-weight: 600; }
 .hq-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
 .hq-note { font-size: 12.5px; color: var(--muted); }
+.hq-sep { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); border-left: 3px solid var(--acc-b); background: color-mix(in srgb, var(--acc-b) 7%, transparent); }
+.hq-sep-h { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.hq-sep-c { font: 600 13px/1.4 var(--mono); color: var(--text); }
+.hq-sep-q { flex-basis: 100%; font-size: 14px; color: var(--text); font-weight: 600; }
 
 /* ---------- leaderboard ---------- */
 .board-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -786,7 +834,7 @@ code.inline { font-size: .86em; padding: 1px 5px; border-radius: 5px; background
   .reveal { opacity: 1; transform: none; }
   .hm-c { opacity: 1; transform: none; }
   .timeline::before { transform: none; }
-  .split-svg .pulses, .cons-svg .pulses { display: none; }
+  .split-svg .pulses, .cons-svg .pulses, .eg-svg .pulses { display: none; }
   .cons-svg .out rect.hl { opacity: 0; }
 }
 
