@@ -90,12 +90,12 @@ in `<html data-errors>` and `<html data-wide>`. You can read both with
 
 ## Deploying
 
-The site is live at https://formal.46-62-228-124.sslip.io, and Caddy serves it as static files.
+The site is live at https://formalathome.live, and Caddy serves it as static files.
 To update it, set `DEPLOY` to `user@host:/path/` and copy the tree to the web root. Leave out
 `signup/`, so a local test database is never served as a public file.
 
 ```bash
-rsync -az --delete --exclude .git --exclude .gitignore --exclude signup/ --chmod=D755,F644 ./ "$DEPLOY"
+rsync -az --delete --exclude .git --exclude .gitignore --exclude signup/ --exclude TODO.md --chmod=D755,F644 ./ "$DEPLOY"
 ```
 
 Caddy sends `/api/*` to the sign-up service. `signup/README.md` has the steps to install it.

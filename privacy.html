@@ -62,7 +62,7 @@
 
       <h2>What we do not keep</h2>
       <p>We do not store IP addresses or details about your browser with your sign-up. Our web server keeps no access log, and it removes IP addresses and browser details from its error log.</p>
-      <p>To slow down abuse, the server counts recent requests from each connection. It holds that count in memory in a scrambled form for ten minutes and never writes it to disk.</p>
+      <p>To slow down abuse, the server counts recent requests from each connection. It keeps that count only in memory, in a scrambled form, and never writes it to disk.</p>
       <p>The pages load their fonts from Google Fonts, so Google sees your browser ask for them.</p>
 
       <h2>Your choices</h2>
@@ -75,7 +75,8 @@
 
       <p class="su-unavail" id="rm-unavail" tabindex="-1" hidden>Removal is not available in this copy of the page. It works only on the live Formal@Home site.</p>
 
-      <form class="su-form" id="remove-form" novalidate>
+      <form class="su-form" id="remove-form" method="post" novalidate>
+        <noscript><p class="su-unavail">The removal form needs JavaScript.</p></noscript>
         <div class="su-field">
           <label class="su-label" for="rm-email">Email address</label>
           <input class="su-input" id="rm-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" required aria-describedby="rm-email-err">

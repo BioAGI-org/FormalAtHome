@@ -17,13 +17,15 @@ The service does not store IP addresses or user agents. Its request log has the 
 without any query string and the status, and nothing else. The rate limit allows 40 requests per 10
 minutes from each client address, because a campus or company network can share one address. It
 counts an IPv6 client by its /64 network. It keeps a salted hash of the address in memory only,
-and forgets it after 10 minutes or on restart.
+and clears it at the first clean-up after its 10 minutes are up, which runs on a
+later request, or on restart.
 
 Caddy's error log would otherwise record visitors' IP addresses and headers, for example when
 the service is down and Caddy answers 502. The global `log` block in `Caddyfile.snippet` removes
 those fields, and the privacy note relies on it.
 
-A deleted entry is overwritten in the database file and removed from the write-ahead log at once.
+A deleted entry is overwritten in the database file at once, because the database uses a rollback
+journal with `secure_delete` on.
 Copies in old exports or server backups are not, so delete exports after use.
 
 Nobody confirms their address, so anyone can add someone else's. The first email sent to the list
@@ -47,7 +49,8 @@ A browser post made by another site's page gets 403. The service checks `Sec-Fet
 allowed.
 
 Other status codes are 404 for an unknown path, 405 for the wrong method, 408 when the body takes
-more than 10 seconds to arrive, 411 without a Content-Length, 413 for a body over 4 KB, 415 for
+more than 10 seconds to reach the service (behind Caddy, the clock starts after Caddy has
+buffered the whole body), 411 without a Content-Length, 413 for a body over 4 KB, 415 for
 another content type, 429 when the rate limit is reached, 500 for a fault in the service and 503
 when 32 requests are already being handled.
 
@@ -124,3 +127,18 @@ shows it as text rather than running it as a formula. For a mail tool, use `expo
 leaves every cell as stored.
 
 If the privacy note changes, change `CONSENT_VERSION` in `app.py` to the new date.
+
+## Retention
+
+The privacy note promises to delete the whole list after the launch email, or within two years
+if the launch has not happened by then. The list opened on 28 Nov 2026, so the latest deletion
+date is 28 Nov 2028. To retire the list:
+
+1. Remove the `handle /api/*` block from the Caddy site block and reload Caddy, so the form
+   stops accepting sign-ups. The form then says sign-up is not available.
+2. Stop the service: `systemctl disable --now formalathome-signup`.
+3. Delete the database and any exports: `rm -r /var/lib/formalathome` and every CSV made with
+   the export command above.
+4. Delete any Hetzner backups or snapshots of the server taken while the list existed, and check
+   that they are gone before the deadline. Snapshots stay until someone deletes them. Backups
+   rotate out only after seven newer backups succeed, so check the list in the Hetzner console.

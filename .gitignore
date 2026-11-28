@@ -1,4 +1,3 @@
 signup/*.db
-signup/*.db-wal
-signup/*.db-shm
+signup/*.db-journal
 __pycache__/

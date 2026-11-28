@@ -33,7 +33,7 @@ formal.example.org {
 		reverse_proxy 127.0.0.1:8090 {
 			# Read the whole body before calling the service, so a client that sends
 			# one byte at a time ties up Caddy, which copes, rather than the service.
-			request_buffers 4KB
+			buffer_requests
 		}
 	}
 
