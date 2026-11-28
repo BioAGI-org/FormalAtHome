@@ -90,7 +90,7 @@ in `<html data-errors>` and `<html data-wide>`. You can read both with
 
 ## Deploying
 
-The site is live at https://formal.46-62-228-124.sslip.io, and Caddy serves it as static files.
+The site is live at https://formalathome.live, and Caddy serves it as static files.
 To update it, set `DEPLOY` to `user@host:/path/` and copy the tree to the web root. Leave out
 `signup/`, so a local test database is never served as a public file.
 
