@@ -14,7 +14,8 @@ Settings come from the environment:
     FAH_SIGNUP_DB     SQLite file (default signups.db next to this file)
 
 The service stores no IP addresses or user agents and does not log them. The rate
-limit keeps a keyed hash of each client address in memory for ten minutes only.
+limit keeps a keyed hash of each client address in memory only. It counts over ten minutes
+and clears stale hashes at the next clean-up, which a later request triggers, or on restart.
 IPv6 clients are counted by their /64 network, since one host can hold many addresses.
 """
 
@@ -144,7 +145,9 @@ def connect(path):
 
 def init_db(path):
     with connect(path) as conn:
-        conn.execute("PRAGMA journal_mode=WAL")
+        # A rollback journal, not WAL: with secure_delete a removed row leaves no copy behind.
+        # This also converts a database created in WAL mode.
+        conn.execute("PRAGMA journal_mode=DELETE")
         conn.executescript(SCHEMA)
 
 
@@ -163,9 +166,6 @@ def save_signup(path, email, role, interest):
 def delete_signup(path, email):
     with connect(path) as conn:
         conn.execute("DELETE FROM signups WHERE email = ?", (email,))
-    with connect(path) as conn:
-        # Copy the change into the main file and empty the WAL, so the old row is gone from both.
-        conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
 
 
 def count_signups(path):
@@ -231,7 +231,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def log_message(self, format, *args):  # noqa: A002 (stdlib signature)
         # The stdlib prefixes the client address; this does not.
-        sys.stderr.write((format % args) + "\n")
+        sys.stderr.write((format % args).translate(self._control_char_table) + "\n")
 
     def log_request(self, code="-", size="-"):
         # Method, path and status only: no query string, which could carry an address.
@@ -380,7 +380,7 @@ class Handler(BaseHTTPRequestHandler):
             sys.stderr.write("honeypot filled: reported success, stored nothing\n")
             return self.send_json(200, {"ok": True})
         raw_email = data.get("email")
-        if isinstance(raw_email, str) and not raw_email.isascii():
+        if isinstance(raw_email, str) and not raw_email.strip().isascii():
             return self.fail(400, "This list cannot take addresses with accented or non-Latin letters yet."
                              " Please use another address.", "email")
         email = normalise_email(raw_email)
@@ -394,22 +394,14 @@ class Handler(BaseHTTPRequestHandler):
             return self.fail(400, f"Please keep this to {MAX_INTEREST} characters or fewer.", "interest")
         if not is_true(data.get("consent")):
             return self.fail(400, "Please tick the box to agree. We cannot keep your email without it.", "consent")
-        try:
-            save_signup(self.server.db_path, email, role, interest)
-        except sqlite3.Error:
-            traceback.print_exc()
-            return self.fail(500, "Something went wrong on our side. Please try again later.")
+        save_signup(self.server.db_path, email, role, interest)
         # The same reply whether the address is new or already listed.
         self.send_json(200, {"ok": True})
 
     def unsubscribe(self, data):
         email = normalise_email(data.get("email"))
         if email is not None:
-            try:
-                delete_signup(self.server.db_path, email)
-            except sqlite3.Error:
-                traceback.print_exc()
-                return self.fail(500, "Something went wrong on our side. Please try again later.")
+            delete_signup(self.server.db_path, email)
         # Always the same reply, so nobody can test whether an address is listed.
         self.send_json(200, {"ok": True})
 

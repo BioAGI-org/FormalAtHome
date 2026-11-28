@@ -98,9 +98,9 @@ class ServiceTest(unittest.TestCase):
         self.assertEqual((status, res.getheader("Allow")), (405, "POST"))
         self.assertEqual(self.post("/api/health", {})[0], 405)
 
-    def test_wal_mode(self):
+    def test_rollback_journal_mode(self):
         with sqlite3.connect(self.db) as conn:
-            self.assertEqual(conn.execute("PRAGMA journal_mode").fetchone()[0], "wal")
+            self.assertEqual(conn.execute("PRAGMA journal_mode").fetchone()[0], "delete")
 
     # ------------------------------------------------------------ sign-up
 
@@ -116,17 +116,14 @@ class ServiceTest(unittest.TestCase):
     def test_no_ip_or_user_agent_is_stored_or_logged(self):
         self.post("/api/signup", good(), headers={"User-Agent": "TestAgent/9"})
         self.assertEqual(set(self.rows()[0]), set(app.COLUMNS))
-        with open(self.db, "rb") as f:
-            raw = f.read()
-        for wal in (self.db + "-wal",):
-            if os.path.exists(wal):
-                raw += open(wal, "rb").read()
+        raw = Path(self.db).read_bytes()
         self.assertNotIn(self.ip.encode(), raw)
         self.assertNotIn(b"TestAgent", raw)
         log = self.log.getvalue()
         self.assertIn("/api/signup", log)
         self.assertNotIn("127.0.0.1", log)
         self.assertNotIn(self.ip, log)
+        self.assertNotIn("TestAgent", log)
 
     def test_form_encoded_signup(self):
         body = {"email": "bob@example.org", "role": "mathematician", "interest": "", "consent": "on", app.HONEYPOT: ""}
@@ -235,8 +232,8 @@ class ServiceTest(unittest.TestCase):
         self.post("/api/signup", good(email="other@example.org"))
         self.assertEqual(self.post("/api/unsubscribe", {"email": "ADA@example.org"}), (200, {"ok": True}))
         self.assertEqual([r["email"] for r in self.rows()], ["other@example.org"])
-        # The deleted row is overwritten in the file and gone from the WAL, not just unlinked.
-        raw = b"".join(Path(f).read_bytes() for f in (self.db, self.db + "-wal") if os.path.exists(f))
+        # The deleted row is overwritten in the file, not just unlinked.
+        raw = Path(self.db).read_bytes()
         self.assertNotIn(b"Zyxwvut", raw)
 
     def test_unsubscribe_never_reveals_membership(self):

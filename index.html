@@ -981,7 +981,8 @@ fah lease</code></pre>
 
       <p class="su-unavail" id="su-unavail" tabindex="-1" hidden>Sign-up is not available in this copy of the page. It works only on the live Formal@Home site.</p>
 
-      <form class="su-form" id="signup" novalidate>
+      <form class="su-form" id="signup" method="post" novalidate>
+        <noscript><p class="su-unavail">The sign-up form needs JavaScript.</p></noscript>
         <div class="su-field">
           <label class="su-label" for="su-email">Email address</label>
           <input class="su-input" id="su-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" required aria-describedby="su-email-err">

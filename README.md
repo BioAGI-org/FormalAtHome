@@ -95,7 +95,7 @@ To update it, set `DEPLOY` to `user@host:/path/` and copy the tree to the web ro
 `signup/`, so a local test database is never served as a public file.
 
 ```bash
-rsync -az --delete --exclude .git --exclude .gitignore --exclude signup/ --chmod=D755,F644 ./ "$DEPLOY"
+rsync -az --delete --exclude .git --exclude .gitignore --exclude signup/ --exclude TODO.md --chmod=D755,F644 ./ "$DEPLOY"
 ```
 
 Caddy sends `/api/*` to the sign-up service. `signup/README.md` has the steps to install it.

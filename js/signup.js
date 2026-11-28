@@ -14,7 +14,6 @@
     consent: "Please tick the box to agree. We cannot keep your email without it.",
     busy: "Sending…",
     network: "We could not reach the sign-up service. Check your connection and try again.",
-    rate: "Many people on your network have tried in the last few minutes. Please try again in ten minutes.",
     server: "Something went wrong on our side. Please try again later.",
     removed: "Done. If that address was on the list, it has been removed."
   };
@@ -41,9 +40,8 @@
           if (r.status === 404 || r.status === 405 || r.status === 501) return { unavailable: true };
           return { error: MSG.server };
         }
-        if (r.status === 429) return { error: MSG.rate };
         if (r.status === 400 && d.field) return { field: d.field, error: d.error || MSG.server };
-        return { error: r.status >= 500 ? MSG.server : (d.error || MSG.server) };
+        return { error: d.error || MSG.server };
       });
   }
 
@@ -143,14 +141,15 @@
       if (bad.length) { focusOf[bad[0]].focus(); return; }
       if (fileCopy) { k.unavailable(true); return; }
       const role = roles.filter(function (r) { return r.checked; })[0].value;
+      const sent = email.value.trim();
       k.busy(true);
       post("api/signup", {
-        email: email.value.trim(), role: role, interest: interest.value.trim(),
+        email: sent, role: role, interest: interest.value.trim(),
         consent: consent.checked, fah_hp_note: form.elements.fah_hp_note.value
       }).then(function (r) {
         k.busy(false);
         if (r.ok) {
-          document.getElementById("su-done-email").textContent = email.value.trim();
+          document.getElementById("su-done-email").textContent = sent;
           form.hidden = true;
           if (intro) intro.hidden = true;
           done.hidden = false;
@@ -178,10 +177,11 @@
       k.say("");
       if (!k.error([email], err, emailMessage(email.value.trim()))) { email.focus(); return; }
       if (fileCopy) { k.unavailable(true); return; }
+      const sent = email.value.trim();
       k.busy(true);
-      post("api/unsubscribe", { email: email.value.trim() }).then(function (r) {
+      post("api/unsubscribe", { email: sent }).then(function (r) {
         k.busy(false);
-        if (r.ok) { email.value = ""; k.say(MSG.removed, "ok"); }
+        if (r.ok) { if (email.value.trim() === sent) email.value = ""; k.say(MSG.removed, "ok"); }
         else if (r.unavailable) k.unavailable(true);
         else k.say(r.error, "error");
       });
