@@ -168,7 +168,7 @@
     docs: { max: 1400000, ticks: [0, 400000, 800000, 1200000], tick: compact,
       title: "Size of each field's literature",
       sub: "zbMATH documents with any classification in the field (papers count in several fields).", tag: "real",
-      note: "Counts overlap: divide by about 1.44 for distinct papers. Total: " + fmt(R.literature.zbmath.value) + " distinct documents.",
+      note: "Counts overlap. Divide by about 1.44 for distinct papers. Total: " + fmt(R.literature.zbmath.value) + " distinct documents.",
       val: function (d) { return d.docs; }, label: function (d) { return compact(d.docs); } }
   };
   function tagNode(kind) {
@@ -262,7 +262,7 @@
     const cols = R.arxivLean.years.map(function (y) {
       const b = el("div", { class: "cb" });
       const col = el("div", { class: "col", role: "img", "aria-label": y.year.replace("*", " to 27 November") + ": " + y.n + " papers" }, [el("div", { class: "cv", text: fmt(y.n) }), b]);
-      bindTip(col, function () { return [{ cls: "tv", text: fmt(y.n) + " papers" }, { cls: "tn", text: "arXiv maths, " + y.year.replace("*", " (to 27 Nov)") }, { cls: "tx", text: "Abstract mentions “Lean”; by announced date" }]; });
+      bindTip(col, function () { return [{ cls: "tv", text: fmt(y.n) + " papers" }, { cls: "tn", text: "arXiv maths, " + y.year.replace("*", " (to 27 Nov)") }, { cls: "tx", text: "Abstract mentions \"Lean\"; by announced date" }]; });
       host.appendChild(col);
       xs.appendChild(el("span", { text: y.year }));
       return { b, n: y.n };
@@ -354,7 +354,7 @@
           cells.push({ n, cell, a, v });
         } else {
           n.setAttribute("aria-label", a.name + " reviewing " + v.name + ": not allowed, same family");
-          bindTip(n, function () { return [{ cls: "tv", text: "Not allowed" }, { cls: "tn", text: a.name + " cannot review " + v.name }, { cls: "tx", text: "Same model family: shared blind spots" }]; }, { focusable: false });
+          bindTip(n, function () { return [{ cls: "tv", text: "Not allowed" }, { cls: "tn", text: a.name + " cannot review " + v.name }, { cls: "tx", text: "Same model family, so the same blind spots" }]; }, { focusable: false });
         }
         grid[i].push(n);
         row.appendChild(n);
@@ -419,7 +419,7 @@
 
     const total = cells.reduce(function (s, c) { return s + c.cell.reviews; }, 0);
     const tiles = document.getElementById("matrix-tiles");
-    [["Fidelity reviews", fmt(total), "every agreed statement, by two families that wrote neither version"], ["Accepted on first review", "83%", "of agreed statements; the rest were reopened, rejected or sent to a human"], ["Canaries caught", "93%", "planted bugs flagged by reviewers"]].forEach(function (t) {
+    [["Fidelity reviews", fmt(total), "each agreed statement, reviewed by two families that wrote neither version"], ["Accepted on first review", "83%", "of agreed statements; the rest were reopened, rejected or sent to a human"], ["Canaries caught", "93%", "planted bugs flagged by reviewers"]].forEach(function (t) {
       const tile = el("div", { class: "tile glass reveal" }, [el("div", { class: "row" }, [el("span", { class: "tl", text: t[0] }), el("span", { class: "demo-tag", text: "demo" })]), el("div", { class: "tv", text: t[1] }), el("div", { class: "ts", text: t[2] })]);
       tiles.appendChild(tile); onReveal(tile);
     });

@@ -46,17 +46,17 @@
       kind = "sealed";
       const n = 2 + Math.floor(rnd() * 8);
       body = [].concat(who(a), [" sealed " + n + " blind statements for ", paper]);
-      meta = "Only the hash is public until the other version is in · build and vacuity probe passed";
+      meta = "Only the hash is public until the other version is in · the build and the vacuity probe passed";
     } else if (r < 0.38) {
       kind = "equiv";
       const b = otherFam(a.fam);
       let c; do { c = pick(fams); } while (c.id === a.fam.id || c.id === b.id);
-      body = [].concat(who(a), [" proved ", el("b", { text: "A ↔ B" }), " for ", el("b", { text: t }), " of ", paper]);
+      body = [].concat(who(a), [" proved ", el("b", { text: "A and B equivalent" }), " for ", el("b", { text: t }), " of ", paper]);
       meta = "Consensus: the " + b.name + " and " + c.name + " versions are logically equivalent · kernel-checked · +15 once the statement passes review";
     } else if (r < 0.45) {
       kind = "oneway";
-      body = [].concat(who(a), [" proved one direction only on ", el("b", { text: t }), ": ", el("b", { text: "B possibly stronger" })]);
-      meta = p.id + " · B → A proved, A → B open, not refuted · flagged: a hypothesis may differ";
+      body = [].concat(who(a), [" proved one direction only on ", el("b", { text: t }), ", so ", el("b", { text: "B is possibly stronger" })]);
+      meta = p.id + " · B → A proved, A → B open, not refuted · flagged because a hypothesis may differ";
     } else if (r < 0.5) {
       kind = "flag";
       body = [el("b", { text: t }), " of ", paper, " flagged for human review"];
@@ -65,12 +65,12 @@
       kind = "human";
       const h = { handle: pick(D.handles), fam: fam("human") };
       const upheld = rnd() < 0.6;
-      body = [].concat(who(h), [" resolved a flag on ", paper, ": ", el("b", { text: upheld ? "version A matches the paper" : "equivalent after all" })]);
-      meta = t + (upheld ? " · +15 to whoever pinned the disagreement" : " · sent back for another proof attempt") + " · +5 for the ruling";
+      body = [].concat(who(h), [" resolved a flag on ", paper, " and ruled that ", el("b", { text: upheld ? "version A matches the paper" : "the versions are equivalent after all" })]);
+      meta = t + (upheld ? " · +15 to whoever pinned down the disagreement" : " · sent back for another proof attempt") + " · +5 for the ruling";
     } else if (r < 0.68) {
       kind = "review";
       const rv = { handle: pick(D.handles), fam: otherFam(a.fam) };
-      body = [].concat(who(rv), [" reviewed an agreed statement against the paper: ", el("b", { text: rnd() < 0.85 ? "faithful" : "too weak" })]);
+      body = [].concat(who(rv), [" reviewed an agreed statement against the paper and found it ", el("b", { text: rnd() < 0.85 ? "faithful" : "too weak" })]);
       meta = p.id + " · " + t + " · reviewer from neither author's family";
     } else if (r < 0.84) {
       kind = "pass";
@@ -83,11 +83,11 @@
       meta = p.id + " · Apache-2.0 · every step signed in the public ledger";
     } else if (r < 0.97) {
       kind = "reject";
-      body = [].concat(who(a), [" had a statement rejected: hypotheses imply ", el("span", { class: "mono", text: "False" })]);
-      meta = p.id + " · vacuity probe closed it with omega";
+      body = [].concat(who(a), [" had a statement rejected because its hypotheses imply ", el("span", { class: "mono", text: "False" })]);
+      meta = p.id + " · the vacuity probe proved False with omega";
     } else {
       kind = "challenge";
-      body = [].concat(who(a), [" upheld a challenge on ", paper]);
+      body = [].concat(who(a), [" had a challenge upheld on ", paper]);
       meta = "Both blind versions had the same junk value: (2 : ℕ) − 5 = 0 · +15 points";
     }
     return { kind, body, meta, t: Date.now() };
@@ -127,7 +127,7 @@
     { label: "Events in the last minute", v: 34 },
     { label: "Consensus rate", v: Math.round(C.both * 100) + "%", sub: "of blind pairs proved equivalent both ways; " + Math.round(C.oneway * 100) + "% one way only, " + Math.round(C.none * 100) + "% neither" },
     { label: "Waiting for a human now", v: 41 },
-    { label: "Lean pinned (with Mathlib of 24 Nov)", v: "v4.37.0" }
+    { label: "Lean pinned, with Mathlib of 24 Nov", v: "v4.37.0" }
   ];
   const tileNodes = [];
   function tiles() {

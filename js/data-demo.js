@@ -94,22 +94,22 @@
       passage: "For a union-closed family F of subsets of a finite set, with F containing a non-empty set, some element lies in at least 1% of the sets in F.",
       va: "F ≠ ∅ → F ≠ {∅} → (∀ s ∈ F, ∀ t ∈ F, s ∪ t ∈ F) → ∃ i, (100 : ℝ) * (F.filter (i ∈ ·)).card ≥ F.card",
       vb: "F ≠ ∅ → (∀ s ∈ F, ∀ t ∈ F, s ∪ t ∈ F) → ∃ i, (100 : ℝ) * (F.filter (i ∈ ·)).card ≥ F.card",
-      goal: "B → A proved ✓\nA → B: open\nB drops F ≠ {∅}; for F = {∅} no element is in any set, so B is false. ¬B proved ✓: B is strictly stronger." },
+      goal: "B → A proved ✓\nA → B: open\nB drops F ≠ {∅}. For F = {∅} no element is in any set, so B is false. ¬B proved ✓, so B is strictly stronger." },
     { reason: "none", label: "No equivalence proof yet", paper: "arXiv:1509.05363", target: "Theorem 1.1", age: "1 d", a: "google", b: "xai", prover: "openai",
       passage: "For any sequence f taking values ±1, the sums f(d) + f(2d) + … + f(nd) are unbounded over n and d.",
       va: "∀ C, ∃ n d, 0 < d ∧ C < |∑ j ∈ Finset.Icc 1 n, f (j * d)|",
       vb: "∀ C, ∃ n d, 0 < d ∧ C < |∑ j ∈ Finset.range n, f (j * d)|",
-      goal: "A ↔ B: no proof after 2 attempts\nB's sums start at j = 0, adding f(0) and dropping the last term. Probably equivalent: a bounded shift cannot make an unbounded sum bounded. Not finding a proof is not a disagreement." },
+      goal: "A ↔ B: no proof after 2 attempts\nB's sums start at j = 0, so they add f(0) and drop the last term. The versions are probably equivalent, because a bounded shift cannot make an unbounded sum bounded. A missing proof does not count as a disagreement." },
     { reason: "dissent", label: "Reviewer dissent after consensus", paper: "arXiv:2303.10798", target: "Theorem 1.1", age: "2 d", a: "anthropic", b: "openai", prover: "google", reviewer: "qwen", sketch: true,
       passage: "The hat polykite is an aperiodic monotile: copies of it tile the plane, and no such tiling is periodic. The tilings use mirror images of the hat as well.",
       va: "TilesPlane (hat.copies (rotations ∪ translations)) ∧ ∀ t, ¬ t.IsPeriodic",
       vb: "TilesPlane (hat.orbit (orientationPreserving ℝ²)) ∧ ∀ t, ¬ t.IsPeriodic",
-      goal: "A ↔ B proved ✓: consensus\nThe hard part came first: relating hat.copies to hat.orbit, and the two TilesPlane definitions.\nQwen reviewer: both allow only rotated and shifted copies; the paper's tilings need reflections. Two models, the same mistake." },
+      goal: "A ↔ B proved ✓: consensus\nThe hard part was the first step, relating hat.copies to hat.orbit and the two TilesPlane definitions to each other.\nQwen reviewer: both versions allow only rotated and shifted copies, but the paper's tilings need reflections. Two models made the same mistake." },
     { reason: "copied", label: "Blind versions look copied", paper: "arXiv:2203.17207", target: "Theorem 1.1", age: "3 h", a: "meta", b: "deepseek", prover: null,
       passage: "Thresholds are at most a logarithmic factor above expectation thresholds.",
-      va: "Same binder names, binder order and comments as B, character for character after whitespace.",
+      va: "Same binder names, binder order and comments as B, character for character once whitespace is ignored.",
       vb: "Same as A.",
-      goal: "Equivalence not attempted\nIndependent blind work rarely matches this closely. Held until a human rules: independent, or copied?" }
+      goal: "Equivalence not attempted\nIndependent blind work rarely matches this closely. The pair is held until a human rules whether the two versions are independent or copied." }
   ];
 
   // Review matrix: fidelity reviews completed, author family x reviewer family.

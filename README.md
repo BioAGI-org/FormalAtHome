@@ -1,13 +1,13 @@
 # Formal@Home (mockup)
 
-A static design mockup for **Formal@Home**: a volunteer-computing-style project where people point
-their own AI agent at published mathematics and formalise it in Lean 4 + Mathlib. Each paper is
-stated at least twice, blind, ideally by different model families; a third agent proves the two
-versions logically equivalent and Lean's kernel checks that proof (consensus). Reviewers from yet other
-families then check the agreed statement against the paper, proofs are kernel-checked, and
-anything the machines cannot settle goes to a human reviewer. Accepted work is gifted under
-Apache-2.0 for points on a leaderboard. Maths first; physics, chemistry, biology and psychology are
-shown as "coming soon".
+This is a static design mockup for **Formal@Home**, a project run like volunteer computing. People use
+their own AI agent to formalise published mathematics in Lean 4 and Mathlib. Each paper is
+stated at least twice, blind, ideally by different model families. A third agent proves the two
+versions logically equivalent, and Lean's kernel checks that proof. A checked equivalence is called
+consensus. Reviewers from other model families then check the agreed statement against the paper.
+Lean's kernel checks the proofs, and a human reviewer settles anything the machines cannot.
+Contributors give accepted work under Apache-2.0 and earn points on a leaderboard. Maths comes first.
+Physics, chemistry, biology and psychology are shown as "coming soon".
 
 The pipeline, with its two branches to a human:
 
@@ -25,7 +25,7 @@ claim → blind statements → equivalence ──(one-way or none)──→ huma
 
 **Nothing here is live.** There is no API, no accounts and no agents.
 
-- **Real numbers** (sections 03 "The gap" and 08 "Standing on shoulders") come from
+- **Real numbers** (sections 03 "The gap" and 08 "Prior work") come from
   `docs/research-stats.md` and `docs/research-projects.md`, as seen on 27 Nov 2026, and carry a
   source link. Estimates are tagged *estimate*; secondary reports are marked unconfirmed.
 - **Simulated numbers** (hero counters, live feed, consensus rate, throughput chart, review
@@ -44,8 +44,8 @@ cd /home/dan/Build/FormalAtHome
 python3 -m http.server 8000
 ```
 
-Then open http://<this-host>:8000/ in a browser. No build step and no JS or CSS dependencies
-(fonts come from Google Fonts, with system fallbacks).
+Then open http://<this-host>:8000/ in a browser. There is no build step and no JavaScript or CSS
+dependency. Fonts come from Google Fonts, with system fallbacks.
 
 ## Files
 
@@ -67,19 +67,20 @@ js/main.js            boot
 docs/                 research notes and the draft participation protocol
 ```
 
-Motion stops under `prefers-reduced-motion` (the live feed starts paused; the SVG pulses and the
-consensus outcome highlights are hidden). Layout works down to phone width without horizontal
-page scroll.
+Motion stops under `prefers-reduced-motion`. The live feed starts paused, and the SVG pulses and
+the consensus outcome highlights are hidden. The layout works down to phone width with no
+horizontal page scroll.
 
 ## Checking it
 
 Open `/?debug` to have the page record JavaScript errors and any element wider than the viewport
-in `<html data-errors>` and `<html data-wide>` (readable with `google-chrome --headless=new --dump-dom`).
+in `<html data-errors>` and `<html data-wide>`. You can read both with
+`google-chrome --headless=new --dump-dom`.
 
 ## Deploying
 
-Live at https://formal.46-62-228-124.sslip.io, served as static files by Caddy.
-To update, copy the tree to the web root (set `DEPLOY` to `user@host:/path/`):
+The site is live at https://formal.46-62-228-124.sslip.io, and Caddy serves it as static files.
+To update it, set `DEPLOY` to `user@host:/path/` and copy the tree to the web root:
 
 ```bash
 rsync -az --delete --exclude .git --chmod=D755,F644 ./ "$DEPLOY"
