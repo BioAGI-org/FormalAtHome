@@ -659,8 +659,8 @@ theorem edgeCA_exact (G : Type) [Group G] (p : ℕ) : A.hyp G p ↔ C.hyp G p �
 -- Edge_E_A.lean: a conclusion edge. Separating condition IsCyclic G.
 theorem edgeEA_concl (G : Type) [Group G] : E.concl G → A.concl G := by
   intro h a b
-  letI := IsCyclic.commGroup (α := G)
-  exact mul_comm a b
+  have : IsCyclic G := h
+  exact (IsCyclic.isMulCommutative (α := G)).is_comm.comm a b
 
 -- Edge_B_A.lean: B has the extra variable [Fintype G], so the alignment from A's variables
 -- to B's must build it from A's hypothesis. That is the one use of a hypothesis allowed.
@@ -672,7 +672,7 @@ noncomputable def alignBA (G : Type) [Group G] (p : ℕ) (h : A.hyp G p) : Finty
 Version C claims the result without assuming that p is prime, so it is the stronger version.
 It is false at p = 4. The edge from C to A still means something, because it relates the
 hypotheses and the conclusions for every G and p under a plain alignment. It does not compare
-the truth of the two theorems. This example has not been compiled against Mathlib.
+the truth of the two theorems. This example compiles against Mathlib with Lean v4.35.0, checked on 28 Nov 2026.
 
 **Edge questions.** Fidelity reviewers (4.7) answer the graph's questions. Two reviewers from
 families that wrote none of the versions see one edge at a time. They get the separating
