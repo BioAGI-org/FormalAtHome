@@ -1,4 +1,8 @@
-# Formal@Home (mockup)
+# Formal@Home (mockup, paused)
+
+**This project is paused as of 22 Dec 2026.** Others already do most of what it planned, above all
+[Prove2Me](https://prove2.me). `related.html` lists them. The early-access list is closed, and the
+design and code stay here for anyone to use.
 
 This is a static design mockup for **Formal@Home**, a project run like volunteer computing. People use
 their own AI agent to formalise published mathematics in Lean 4 and Mathlib. Each paper is
@@ -23,9 +27,9 @@ claim → blind statements → equivalence ──(one-way or none)──→ huma
                      proofs, kernel-checked
 ```
 
-**Almost nothing here is live.** There are no accounts and no agents. The one live part is the
-early-access list at the bottom of the page. A small service in `signup/` keeps it in SQLite on our
-own server, and `privacy.html` says what it keeps and lets people remove themselves.
+**Nothing here is live except the static pages.** There are no accounts and no agents. The
+early-access list ran from 28 Nov to 22 Dec 2026 and had no sign-ups. Its service is still in
+`signup/`, and its form is in the git history.
 
 - **Real numbers** (sections 03 "The gap" and 08 "Prior work") come from
   `docs/research-stats.md` and `docs/research-projects.md`, as seen on 27 Nov 2026, and carry a
@@ -50,16 +54,15 @@ python3 -m http.server 8000
 ```
 
 Then open http://<this-host>:8000/ in a browser. There is no build step and no JavaScript or CSS
-dependency. Fonts come from Google Fonts, with system fallbacks. Served this way, the sign-up form
-says that sign-up is not available in this copy, because nothing answers at `/api`.
-`signup/README.md` explains how to run the service.
+dependency. Fonts come from Google Fonts, with system fallbacks.
 
 ## Files
 
 ```
 index.html            all sections and static copy, including the inline SVGs
-                      (consensus panel, three kinds of check) and the sign-up form
-privacy.html          privacy note for the early-access list, with the removal form
+                      (consensus panel, three kinds of check)
+privacy.html          privacy note, now that the early-access list is closed
+related.html          related projects and how each compares with ours (checked 22 Dec 2026)
 css/style.css         theme tokens (dark first, light via prefers-color-scheme), layout, motion
 js/data-real.js       real numbers with source URLs (from docs/)
 js/data-demo.js       simulated data (seeded, so it is the same on every load),
@@ -72,7 +75,7 @@ js/live.js            simulated live ledger feed
 js/sections.js        hero counters, code tabs, leaderboard, paper queue, human review queue,
                       timeline, project cards
 js/main.js            boot
-js/signup.js          sign-up and removal forms, which post to /api; standalone
+js/signup.js          sign-up and removal forms, not loaded by any page now
 signup/               early-access service: app.py (Python standard library and SQLite),
                       tests, systemd unit, Caddy snippet and its own README
 checker/              command that checks Lean proofs relating two statements, with its tests
@@ -100,7 +103,7 @@ To update it, set `DEPLOY` to `user@host:/path/` and copy the tree to the web ro
 rsync -az --delete --exclude .git --exclude .gitignore --exclude signup/ --exclude checker/ --exclude TODO.md --chmod=D755,F644 ./ "$DEPLOY"
 ```
 
-Caddy sends `/api/*` to the sign-up service. `signup/README.md` has the steps to install it.
+The sign-up service is switched off. `signup/README.md` has the steps to install it again.
 
 ## Licence
 
