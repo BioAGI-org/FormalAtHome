@@ -75,6 +75,8 @@ js/main.js            boot
 js/signup.js          sign-up and removal forms, which post to /api; standalone
 signup/               early-access service: app.py (Python standard library and SQLite),
                       tests, systemd unit, Caddy snippet and its own README
+checker/              command that checks Lean proofs relating two statements, with its tests
+                      and its own README; not deployed
 docs/                 research notes and the draft participation protocol
 ```
 
@@ -95,10 +97,14 @@ To update it, set `DEPLOY` to `user@host:/path/` and copy the tree to the web ro
 `signup/`, so a local test database is never served as a public file.
 
 ```bash
-rsync -az --delete --exclude .git --exclude .gitignore --exclude signup/ --exclude TODO.md --chmod=D755,F644 ./ "$DEPLOY"
+rsync -az --delete --exclude .git --exclude .gitignore --exclude signup/ --exclude checker/ --exclude TODO.md --chmod=D755,F644 ./ "$DEPLOY"
 ```
 
 Caddy sends `/api/*` to the sign-up service. `signup/README.md` has the steps to install it.
+
+## Licence
+
+Apache-2.0, in `LICENSE`.
 
 ## References
 

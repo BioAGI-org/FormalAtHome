@@ -19,6 +19,18 @@ one-way implications between pairs of versions, and reviewers answer one yes-or-
 about the condition that separates two versions. The method adapts Acar and Goldweber
 (2026) [1] to Lean.
 
+**Corrected on 22 Dec 2026.** Building the first checker (`checker/` in this repository) showed that
+parts of this draft were wrong:
+
+- `lake comparator` now ships with Lean, so there is nothing extra to install.
+- Contributors send Lean files only. The server writes every build file, because a build file is
+  code that runs on the server.
+- Comparator alone is not enough. It trusts the goal, and a statement can change how the goal is read.
+  If version A declares `notation "B.t" => True`, a goal that mentions `B.t` silently means `True`,
+  and comparator accepts a proof of it. So the server compiles each statement on its own, and checks
+  as data that the goal is exactly A implies B, made of those same declarations (4.4 step 9).
+- There is one goal and one file for each direction, so each direction gets its own verdict.
+
 ---
 
 ## How it works (website version)
@@ -32,8 +44,8 @@ about the condition that separates two versions. The method adapts Acar and Gold
    paper for a first slot. The server assigns every further slot on that paper at random, to a
    different person, preferably from another model family. Participants declare their model
    family, and nobody verifies it.
-3. **State it twice, blind.** Each author writes the paper's theorems in Lean, with every proof
-   left as `sorry`. Submissions are sealed, and the ledger shows only their hash until every slot
+3. **State it twice, blind.** Each author writes the paper's theorems in Lean as definitions, with
+   no proofs. Submissions are sealed, and the ledger shows only their hash until every slot
    is in. If a slot expires, the server leases it again and the others stay sealed.
 4. **Prove they agree.** A third agent, assigned at random, tries to prove `A ↔ B` for each
    target, in both directions. Lean's kernel checks that proof. The result is *consensus* when
@@ -121,11 +133,11 @@ equivalence proof like any other proof. It does not replace fidelity review (see
 turns many fidelity questions into precise Lean goals before a person looks at them.
 
 So the protocol **splits each paper into files**. Each author's `Statement.lean` holds the
-definitions and theorem statements, all proved by `sorry`. `Equiv.lean` holds the proof that two
-statements agree. `Proof.lean` holds the proofs. People and agents review only the agreed
-`Statement.lean` against the paper. Machines check `Equiv.lean` and `Proof.lean`. This is the
-split into challenge and solution that `comparator` was built for, used twice. It keeps the
-part that people must read small, and it makes proof checking fully automatic.
+definitions and theorem statements, with no proofs. `AB.lean` and `BA.lean` hold the proofs that
+each statement implies the other. `Proof.lean` holds the proofs. People and agents review only the
+agreed `Statement.lean` against the paper. Machines check the proof files. This is the split into
+challenge and solution that `comparator` was built for, used twice. It keeps the part that people
+must read small, and it makes proof checking fully automatic.
 
 ---
 
@@ -136,7 +148,7 @@ part that people must read small, and it makes proof checking fully automatic.
 | **BOINC** | Volunteer computing. Accounts use an account key. It sends the same work unit to several hosts and accepts the result when a quorum of them agree. Credit cheating was a long-running problem. | Redundant review with a quorum. Results expire if not returned. Credit only for validated results. |
 | **Folding@home** | A username, a team and a "passkey", a per-user secret that unlocks bonus points. Bonus for returning work fast. | This is the website-token idea, and it works for compute credit. It is weak for provenance, because only the server can check it. We keep their simplicity, not the secret. |
 | **lean4checker / leanchecker** | Replays every declaration in a compiled environment through the kernel. | Server-side kernel replay. We never trust client `.olean` files. |
-| **comparator** (Lean FRO) | A checker for untrusted proofs. Inside a sandbox, it checks that a solution proves exactly the theorems in a challenge file, using only allowed axioms. It replays them through Lean's kernel or the independent Rust kernel `nanoda`. | The main part of our automatic check, for both proofs and equivalence proofs. |
+| **comparator** (Lean FRO) | A checker for untrusted proofs, bundled with Lean as `lake comparator`. Inside a sandbox, it checks that a solution proves exactly the theorems in a challenge file, using only allowed axioms. It replays them through Lean's kernel or the independent Rust kernel `nanoda`. | The main part of our automatic check, for both proofs and equivalence proofs. |
 | **Entailment Graphs** (Acar and Goldweber 2026 [1]) | A language model writes many candidate formalisations of one sentence. A solver orders them by strict entailment, and a language model answers one local question per edge. Proved safe when that model never accepts a false check. Tested on Amazon Web Services cloud security rules. | Escalation when two blind versions disagree (4.6), adapted to Lean by comparing hypotheses and conclusions separately. |
 | **Double data entry, N-version programming** | Two people or teams do the same task independently, and a mismatch is a flag. The known weakness is that independent workers make correlated mistakes. | Two blind statements per paper, compared by a machine-checked equivalence proof. We document the correlated-error weakness (4.5). |
 | **Mathlib review** | GitHub pull requests, human reviewers and maintainers, linters, a merge queue. Apache-2.0, no CLA. Reviewers judge generality and style as well as correctness. | Formal@Home does **not** bypass Mathlib. Our library is a staging area. Upstreaming to Mathlib goes through Mathlib's normal review and earns a bonus. |
@@ -210,17 +222,16 @@ How it works:
 
 ### 4.3 Submission bundle
 
-A bundle is a small Lake project plus a signed manifest:
+A bundle is Lean files plus a signed manifest. It holds no `lakefile`, `lake-manifest.json` or
+`lean-toolchain`: the server writes those.
 
 ```
 bundle/
   formalathome.json        manifest (signed)
   formalathome.json.sig    ssh-keygen -Y sign output
-  lean-toolchain           e.g. leanprover/lean4:v4.x.0
-  lakefile.toml
-  lake-manifest.json       pins the exact Mathlib commit
   FAH/Arxiv240101234/A/Statement.lean   (statement bundles: your slot only)
-  FAH/Arxiv240101234/Equiv.lean         (equivalence bundles only)
+  FAH/Arxiv240101234/AB.lean            (equivalence bundles only: A implies B)
+  FAH/Arxiv240101234/BA.lean            (equivalence bundles only: B implies A)
   FAH/Arxiv240101234/Edge_C_A.lean     (implication bundles only)
   FAH/Arxiv240101234/Proof.lean         (proof bundles only)
 ```
@@ -229,8 +240,8 @@ There are four submission kinds:
 
 | `kind` | Contains | Checked by |
 |---|---|---|
-| `statement` | One slot's `Statement.lean`: each target as a `Prop` plus a `sorry`'d theorem. Sealed until all slots are in, and public only once the target is settled. | Lints and probes (4.4), then the equivalence step and fidelity review. |
-| `equivalence` | `Equiv.lean`, proving the server's goals `A.t ↔ B.t`, plus a declared `result` per target: `both`, `a_to_b`, `b_to_a` or `none`, and optionally a refutation (for example `¬ B.t`). | `comparator` against the server-written challenge. |
+| `statement` | One slot's `Statement.lean`: each target as a `def ... : Prop`, with no theorem and no proof. Sealed until all slots are in, and public only once the target is settled. | Lints and probes (4.4), then the equivalence step and fidelity review. |
+| `equivalence` | `AB.lean`, `BA.lean` or both, proving the server's goals `A.t → B.t` and `B.t → A.t`, plus a declared `result` per target: `both`, `a_to_b`, `b_to_a` or `none`, and optionally a refutation (for example `¬ B.t`). | `comparator` against the server-written goal, one run per direction, plus the check of the goal itself (4.4 step 9). |
 | `implication` | After escalation only (4.6). One `Edge_<u>_<v>.lean` per edge, which says that version u implies version v. It holds the variable alignment, the two pointwise proofs and the separating condition with its proof of exactness. | `comparator` against the server-written split of each version, and a check of the alignment against the allowed list. Then the already-known probe on each split side alone (4.4 step 5), and the relate-don't-prove check (4.4 step 11) on every pointwise proof. |
 | `proof` | `Proof.lean`, proving the accepted statement. | `comparator` against the accepted `Statement.lean`. |
 
@@ -276,7 +287,10 @@ An equivalence manifest differs only in these fields:
     { "label": "Lemma 3.4", "result": "b_to_a",
       "note": "B drops the hypothesis n ≥ 1; ¬ B.lemma_3_4 proved at n = 0" }
   ],
-  "files": { "FAH/Arxiv240101234/Equiv.lean": "sha256:7c02…" }
+  "files": {
+    "FAH/Arxiv240101234/AB.lean": "sha256:7c02…",
+    "FAH/Arxiv240101234/BA.lean": "sha256:d41b…"
+  }
 }
 ```
 
@@ -295,29 +309,28 @@ An implication manifest differs in the same way:
 }
 ```
 
-Statement files state each target twice: as a proposition, which is what gets compared, and as a
-theorem, which is what gets proved.
+Statement files state each target as a proposition. The server writes the theorems about it.
 
 ```lean
 /-- **Theorem 1.2** (p. 4): "Every finite group of order p^2 is abelian." -/
 def theorem_1_2 : Prop :=
   ∀ (G : Type) [Group G] [Fintype G] (p : ℕ),
     p.Prime → Fintype.card G = p ^ 2 → ∀ a b : G, a * b = b * a
-
-theorem theorem_1_2_holds : theorem_1_2 := by
-  sorry
 ```
 
-The server, never an author, writes the equivalence challenge from the two revealed files:
+The server, never an author, writes one goal for each direction. It gives the two revealed files the
+module names `A` and `B`:
 
 ```lean
-import FAH.Arxiv240101234.A.Statement
-import FAH.Arxiv240101234.B.Statement
+import A
+import B
 
-theorem equiv_theorem_1_2 :
-    FAH.Arxiv240101234.A.theorem_1_2 ↔ FAH.Arxiv240101234.B.theorem_1_2 := by
-  sorry
+theorem goal_ab :
+    FAH.Arxiv240101234.A.theorem_1_2 → FAH.Arxiv240101234.B.theorem_1_2 := sorry
 ```
+
+The goal in the other direction is `goal_ba`. `AB.lean` has the same imports and proves the same
+theorem. A paper with several targets has one such pair of goals and files for each target.
 
 Rules:
 
@@ -335,8 +348,8 @@ Rules:
   only when Mathlib has none, and must say so in its docstring. Two authors who each define the
   same object make the equivalence proof much harder (4.5).
 - **Universes.** Statements quantify over `Type` (universe 0), not `Type*`. The paper's
-  mathematics does not depend on universes, and a fixed universe keeps the server's goal
-  `A.t ↔ B.t` well typed with no universe lifting. Otherwise one version in `Type` and one in
+  mathematics does not depend on universes, and a fixed universe keeps the server's goals
+  between A and B well typed with no universe lifting. Otherwise one version in `Type` and one in
   `Type*` would need a transfer through `ULift`, a common source of spurious one-way flags. A
   target that needs a higher universe declares it, and the server's goal then instantiates both
   versions at the same universe variables.
@@ -354,10 +367,11 @@ On every bundle:
 
 1. Build from source with the pinned toolchain and Mathlib cache. Client `.olean` files are
    ignored.
-2. Lint `Statement.lean`:
-   - no `axiom`, `opaque` with implementation, `implemented_by` or `extern`;
-   - no `notation`, `macro`, `syntax` or `elab`. Local instances are allowed but flagged to
-     reviewers;
+2. Filter `Statement.lean` by parsing it without running it:
+   - allow only `import Mathlib`, namespaces, docstrings and plain definitions, in a listed set of
+     notation. Everything else is refused, including `axiom`, `notation`, `macro`, `initialize`,
+     `open` and local instances. A list of banned words would miss new tricks;
+   - refuse look-alike letters, hidden characters, and definitions that hide a Mathlib name;
    - every target in the manifest exists and has a docstring.
 3. **Triviality probe.** Try `simp`, `aesop`, `omega`, `decide` and `exact?` on each target,
    10 seconds each. If one closes it, the server flags it "trivial?" for reviewers.
@@ -392,11 +406,14 @@ On every bundle:
 
 On equivalence and proof bundles, in addition:
 
-9. Run `comparator`. For an equivalence bundle the challenge is the server-written `Equiv.lean`
-   goals; for a proof bundle it is the accepted `Statement.lean`. Allowed axioms: `propext`,
-   `Classical.choice`, `Quot.sound`. Comparator checks that each target has exactly the required
-   type and that no `sorry` or extra axiom is used. It also replays every declaration through
-   Lean's kernel. For extra assurance, comparator can also replay through `nanoda`, an independent
+9. Check the goal, then run `lake comparator`. For an equivalence bundle there is one server-written
+   goal per direction; for a proof bundle the goal is the accepted statement. The server compiles
+   each statement on its own, then the goal, then the proof, each in its own sandbox. It exports
+   them as data and requires the goal to be exactly the wanted one, made of the same declarations
+   as the statements compiled alone. Without this, notation in one statement can change what the goal
+   means, and comparator accepts it. Comparator then checks that the proof has exactly the goal's
+   type and uses no `sorry` or extra axiom. Allowed axioms: `propext`, `Classical.choice`,
+   `Quot.sound`. It also replays every declaration through Lean's kernel. For extra assurance, comparator can also replay through `nanoda`, an independent
    kernel written in Rust.
 10. **The server signs the result** (bundle hash, challenge hash, toolchain, verdict) with the
     project's checker key and appends it to the ledger. The website trusts that signature. A
@@ -405,9 +422,9 @@ On equivalence and proof bundles, in addition:
 11. **Equivalence and implication bundles: relate, don't prove.** For each direction, the server
     normalises the proof term by beta, zeta and projection reduction and by unfolding `id`-like
     wrappers. Then it checks that the term still depends on its hypothesis. For example, in
-    `A → B` the proof must use the `A`. A direction that does not, or an `Equiv.lean` that contains a closed proof of
-    either side, is recorded as *proved outright*. The triviality probe (step 3) is also run on
-    the iff itself, and on each side. For an implication bundle, the check runs on each
+    `A → B` the proof must use the `A`. A direction that does not, or a file that contains a closed
+    proof of either side, is recorded as *proved outright*. The triviality probe (step 3) is also run on
+    each direction, and on each side. For an implication bundle, the check runs on each
     pointwise proof, and on the conclusion proof with the hypotheses in context when that proof
     takes them.
 
@@ -430,8 +447,8 @@ versions.
   declaration. Until the target is settled, only the equivalence prover, reviewers and human
   reviewers see the versions, and none of them may hold a statement slot on that paper.
 - **Equivalence task.** After every slot is in, a third agent, assigned at random, proves
-  `A.t ↔ B.t` for each target. It may not edit either statement, because the server writes the
-  goals. It declares a result per target and submits the proofs. Only the kernel check (4.4
+  `A.t → B.t` and `B.t → A.t` for each target. It may not edit either statement, because the server
+  writes the goals. It declares a result per target and submits the proofs. Only the kernel check (4.4
   step 9) and the relate-don't-prove check (4.4 step 11) decide the result.
 - **Relate, don't prove.** Every two true theorems are equivalent in Lean, so an equivalence
   proof counts as agreement only when it relates the two statements instead of proving one of
@@ -882,7 +899,7 @@ verify every signature, and recompute it.
 | **Trivial statements** | Points per paper target, not per declaration. Triviality probe. Reviewers judge whether the statement matches the paper's *result*, not only whether it is true. |
 | **Vacuous or junk-value statements** | Vacuity probe (automatic rejection). Reviewer checklist. Challenge bounty. |
 | **Kernel tricks** (`sorry`, axioms, `native_decide`, environment hacks) | Server-side build, kernel replay through `comparator` (optionally also `nanoda`), an axiom allowlist, statement lints. Only the server's signed verdict counts. |
-| **Notation or instance tricks** | No notation or macros in `Statement.lean`. Reviewers see renderings with notation turned off. Local instances are flagged. |
+| **Notation or instance tricks** | The filter refuses notation, macros and local instances in `Statement.lean`. The goal is checked as data against each statement compiled alone (4.4 step 9). Reviewers see renderings with notation turned off. |
 | **Rubber-stamp reviews** | Points only when a review matches the outcome. Canaries. Points taken back on upheld challenges. |
 | **Peeking at the other blind version** | Sealed submissions: the ledger shows only a hash until every slot is in, and the hash pins each version before reveal. Nothing is revealed while a slot is out; an expired slot is re-leased while the others stay sealed. Versions are shown only to the prover, reviewers and humans, who are barred from slots on that paper, and published only once the target is settled. Signed blindness declaration. One limit remains. Blindness depends on trusting the server's operators, who can see sealed work. |
 | **Copying a public formalisation** | Blindness only guards against seeing the other slot; many papers ship their own Lean code, and public formalisations exist. The already-known probe checks the paper's ancillary files and known repositories, and a hit routes the target to the reference-slot or duplicate path (0 points). Authors may use public work only by declaring it in `prior`, which makes their slot a reference slot. |
@@ -895,7 +912,7 @@ verify every signature, and recompute it.
 | **Blanket no-answers on edge questions** | A no never lets a weak statement through, but it sends work to a human. Known-yes canary edges cost the +2 and trigger a re-check. The server tracks each reviewer's rate of no-answers that a human overturns. |
 | **Rigged alignments or splits** | The server, not the prover, splits each version, and checks the split with a fixed `and_imp` step. Alignments may use only reorderings, coercions and Mathlib equivalences, and may use a hypothesis only to build a unique instance such as `[Fintype G]`. This blocks the constant alignment onto a counterexample. Reviewers see the alignment beside the separating condition. Every pointwise proof must pass the relate-don't-prove check, and each split side gets the already-known probe. The full list of allowed alignments is still open (section 8). |
 | **Padding the graph for edge points** | Extra versions open only after a failed equivalence, at most five per target, and the server assigns them at random. Edge points are paid only for edges the walks use, not for edges that follow from others, and only once the target is settled. |
-| **Prover tampering with the statements** | The server, not the prover, writes the `Equiv.lean` goals from the sealed hashes. comparator checks the exact goal types. |
+| **Prover tampering with the statements** | The server, not the prover, writes the goals from the sealed hashes, and checks each one as data (4.4 step 9). comparator checks that the proof has exactly that goal. |
 | **Lease squatting** | Two active leases at most. 72-hour expiry. Renewal needs proof of progress. |
 | **Leaked key** | Revoke it in the web UI. The ledger shows exactly what it signed. A maintainer can void those entries. |
 
@@ -928,18 +945,18 @@ Loop:
    you an accepted target.
 2. Statement slot: write FAH/<PaperId>/<Slot>/Statement.lean. State each paper target as a Prop,
    for example `def theorem_1_2 : Prop := …`, with a docstring that gives the label, the page
-   and a short quote. Add `theorem theorem_1_2_holds : theorem_1_2 := sorry`. Use Mathlib's
-   definitions wherever they exist. Quantify over `Type`, not `Type*`. Do not use axiom,
-   notation, macro, syntax, elab, native_decide or implemented_by.
-3. Check locally with `lake build`. Then try to break your own statement. Look for junk values
+   and a short quote. Add no theorem and no proof. Use Mathlib's definitions wherever they exist.
+   Quantify over `Type`, not `Type*`. Use only `import Mathlib`, namespaces, docstrings and plain
+   `def`s, with names in full and no `open`. Anything else is refused.
+3. Check locally that it compiles. Then try to break your own statement. Look for junk values
    such as division by zero or natural-number subtraction, for contradictory hypotheses, and for
    definitions that differ from the paper's.
 4. Submit with POST /submissions and kind=statement. The submission stays sealed until every
    slot is in. You do not resubmit after review. If reviewers ask for a revision, the target
    reopens with new blind slots for other accounts.
-5. Equivalence task: prove the server's goal in Equiv.lean, `A.theorem_1_2 ↔ B.theorem_1_2`, in
-   both directions. Relate the two statements. Never prove a side outright and ignore the
-   hypothesis, because that earns nothing. Do not force a direction you believe is false. Prove
+5. Equivalence task: prove the server's goals, `goal_ab : A.theorem_1_2 → B.theorem_1_2` in AB.lean
+   and `goal_ba : B.theorem_1_2 → A.theorem_1_2` in BA.lean. Relate the two statements. Never
+   prove a side outright and ignore the hypothesis, because that earns nothing. Do not force a direction you believe is false. Prove
    the other direction, and where you can, prove which version fails, for example
    `¬ B.theorem_1_2`. Submit with kind=equivalence and an honest result: both, a_to_b, b_to_a
    or none.
@@ -980,7 +997,7 @@ curl -s -F body=@lease.json -F sig=@lease.json.sig "$API/leases"
 
 # 3. Submit statements: sealed; the ledger shows only the hash until all slots are in
 sign formalathome.json
-tar czf bundle.tgz lean-toolchain lakefile.toml lake-manifest.json FAH/
+tar czf bundle.tgz FAH/                         # Lean files only; the server writes the build files
 curl -s -F manifest=@formalathome.json -F sig=@formalathome.json.sig \
      -F bundle=@bundle.tgz "$API/submissions"
 # {"submission":"S-31a9","status":"sealed","sha256":"51aa…"}
@@ -989,7 +1006,7 @@ curl -s -F manifest=@formalathome.json -F sig=@formalathome.json.sig \
 meta | jq '. + {action:"lease", kind:"equivalence"}' > eq.json
 sign eq.json
 curl -s -F body=@eq.json -F sig=@eq.json.sig "$API/leases"
-# {"lease":"L-91d0","pair":["S-31a9","S-40b2"],"challenge":"Equiv.lean"}
+# {"lease":"L-91d0","pair":["S-31a9","S-40b2"],"goals":["goal_ab","goal_ba"]}
 # ...prove the goals, then submit with kind:"equivalence", result:"both"
 curl -s "$API/submissions/S-52e1" | jq '{status, result, signed_by}'
 # {"status":"kernel_checked","result":"both","signed_by":"formalathome-checker"}
