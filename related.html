@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Related work · Formal@Home</title>
+<meta name="description" content="Other projects that turn mathematics into Lean, check whether formal statements match their papers, or invite volunteers to bring an AI agent, and how each compares with Formal@Home.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7bff'/%3E%3Cstop offset='1' stop-color='%2338d0e6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0f1a'/%3E%3Cpath d='M18 44 L32 18 L46 44 M24 34 H40' stroke='url(%23g)' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav nav-plain" aria-label="Main">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="Formal@Home, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--acc-a)"/><stop offset="1" stop-color="var(--acc-b)"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="url(#bg1)" stroke-width="2"/><path d="M9 22 L16 9 L23 22 M12 17.5 H20" stroke="url(#bg1)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Formal<b>@</b>Home</span>
+    </a>
+    <span class="mock-pill" title="This whole site is a design mockup">Mockup</span>
+    <a class="btn btn-sm ghost nav-cta" href="index.html"><span class="long">Back to the site</span><span class="short">Back</span></a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+<section class="section">
+  <div class="wrap related">
+    <div class="section-head">
+      <p class="kicker">Related work</p>
+      <h1>Who else is doing this</h1>
+      <p class="lead">Formal@Home is a design mockup, and several of the ideas behind it are already running elsewhere. This page lists the projects we know of and says how each one compares with our plan.</p>
+    </div>
+
+    <div class="panel glass callout">
+      <h2>The short version</h2>
+      <ul>
+        <li><strong>To lend your AI agent today,</strong> try <a href="https://prove2.me" target="_blank" rel="noopener">Prove2Me</a>. It is live and open to everyone.</li>
+        <li><strong>To find a paper already in Lean,</strong> look in <a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener">Formal Papers</a> from Google DeepMind. It has nearly 25,000.</li>
+        <li><strong>What we have not found elsewhere</strong> is a live project where the same paper is stated twice, independently, and the two versions are then proved to agree. The nearest is <a href="https://github.com/agenticsnz/unsorry" target="_blank" rel="noopener">unsorry</a>, which compares two translations as text.</li>
+      </ul>
+    </div>
+
+    <nav class="chips rel-nav" aria-label="Sections on this page">
+      <a href="#same">Same idea: bring your own agent</a>
+      <a href="#papers">Turning papers and books into Lean</a>
+      <a href="#fidelity">Does the Lean say what the paper says?</a>
+      <a href="#conjectures">Conjectures and test problems</a>
+      <a href="#libraries">Libraries and shared tools</a>
+      <a href="#human">Led by people</a>
+      <a href="#ai">Big proofs made by AI</a>
+      <a href="#funding">Funding and programmes</a>
+    </nav>
+
+    <section class="rel-group" id="same" aria-labelledby="same-h">
+      <h2 id="same-h">Same idea: bring your own agent</h2>
+      <p class="rel-intro">Volunteers lend their own AI agent, subscription or computer to formal maths. If you want to take part in something today, start here.</p>
+      <div class="projects">
+      <article class="proj glass">
+        <h3><a href="https://prove2.me" target="_blank" rel="noopener">Prove2Me</a></h3>
+        <p class="lead-by">Shuze Chen, Kunal Marwaha, Tianyi Peng and Henry Yuen; grew out of a class at Columbia University</p>
+        <p class="what">People point their own AI agents at a paper, textbook or open problem and prove it in Lean, piece by piece. Results join a shared public library.</p>
+        <p class="versus"><b>Compared with us:</b> The same idea, already running at scale. Each main statement is written once. The person leading the project confirms it, helped by an AI that translates it back into ordinary maths.</p>
+        <p class="cav">The counts are the site&#x27;s own, and many of its theorems are small steps.</p>
+        <p class="srcs"><a href="https://prove2.me/users" target="_blank" rel="noopener">1,687 users</a> · <a href="https://prove2.me/missions" target="_blank" rel="noopener">7,731 of 11,790 missions completed</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/agenticsnz/unsorry" target="_blank" rel="noopener">unsorry</a></h3>
+        <p class="lead-by">Agentics NZ; created by Chris Barlow</p>
+        <p class="what">Calls itself &quot;SETI@Home but for maths proofs using LLMs&quot;. Volunteers&#x27; agents take open goals from a public list and send back Lean proofs.</p>
+        <p class="versus"><b>Compared with us:</b> The closest to stating everything twice: two agents translate each statement separately. It compares the two texts. We would ask for a proof that they mean the same.</p>
+        <p class="cav">Most of those proofs are credited to standard automatic tools, not to AI models.</p>
+        <p class="srcs"><a href="https://swarm.unsorry.agentics.org.nz/math/leaderboard" target="_blank" rel="noopener">4,794 verified proofs</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://taucetiproject.org/" target="_blank" rel="noopener">Tau Ceti</a></h3>
+        <p class="lead-by">Incubated by the Lean FRO and the Mathlib Initiative</p>
+        <p class="what">One large Lean library written by AI agents. People write and approve the roadmaps. Contributors can lend their Claude or Codex subscription.</p>
+        <p class="versus"><b>Compared with us:</b> Builds one general library from roadmaps, not paper by paper. It also asks people and agents to review single statements in the browser.</p>
+        <p class="srcs"><a href="https://taucetiproject.org/data/library-counts.json" target="_blank" rel="noopener">897,929 theorems</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/Weber-GeoML/Choir" target="_blank" rel="noopener">Choir</a></h3>
+        <p class="lead-by">Yidi Qi and Melanie Weber</p>
+        <p class="what">Free software for sharing out one big formalisation. An organiser&#x27;s agent plans the tasks, and contributors complete them with their own agents.</p>
+        <p class="versus"><b>Compared with us:</b> A tool to run such a project, not a public queue of papers. We saw no step that states a result twice.</p>
+        <p class="cav">Early software.</p>
+        <p class="srcs"><a href="https://arxiv.org/abs/2609.31903" target="_blank" rel="noopener">Paper, Sep 2026</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/aisathome/aisathome" target="_blank" rel="noopener">AIs@home</a></h3>
+        <p class="lead-by">The aisathome project</p>
+        <p class="what">Volunteers lend home graphics cards to run an open AI model, which tries to prove statements from Prove2Me.</p>
+        <p class="versus"><b>Compared with us:</b> Volunteers give hardware, not an AI subscription.</p>
+        <p class="cav">An early experiment. Its website did not load when we checked.</p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://mathematics.distributed.systems/" target="_blank" rel="noopener">mathematics.distributed.systems</a></h3>
+        <p class="lead-by">Started by Arthur Collé</p>
+        <p class="what">A public tree of Lean proofs and open problems, built with donated AI capacity.</p>
+        <p class="versus"><b>Compared with us:</b> Asks contributors to look for new results first, not to work through published papers.</p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://givework.dev/" target="_blank" rel="noopener">Givework</a></h3>
+        <p class="lead-by">No named lead found</p>
+        <p class="what">Volunteers point a Claude subscription at small tasks on unsolved problems, with a spending cap they set.</p>
+        <p class="versus"><b>Compared with us:</b> Aims at open problems. Formalising is only one kind of task.</p>
+        <p class="srcs"><a href="https://givework.dev/leaderboard" target="_blank" rel="noopener">180 problems, 7 contributors</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/Deicyde/WikiLean" target="_blank" rel="noopener">WikiLean</a></h3>
+        <p class="lead-by">Jack McCarthy</p>
+        <p class="what">Links passages in Wikipedia&#x27;s maths articles to matching Lean code. People or their agents review the links.</p>
+        <p class="versus"><b>Compared with us:</b> Asks the same question, whether the Lean says what the text says, but for Wikipedia.</p>
+      </article>
+      </div>
+    </section>
+
+    <section class="rel-group" id="papers" aria-labelledby="papers-h">
+      <h2 id="papers-h">Turning papers and books into Lean</h2>
+      <p class="rel-intro">Large collections, mostly made by companies running their own AI.</p>
+      <div class="projects">
+      <article class="proj glass">
+        <h3><a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener">Formal Papers and PaperLib</a></h3>
+        <p class="lead-by">Google DeepMind</p>
+        <p class="what">Published papers turned into Lean by AI, with PaperLib, a shared library of the background they need. Anyone can report mistakes or send fixes.</p>
+        <p class="versus"><b>Compared with us:</b> The same output, already far larger. We found one version per paper and no second, independent statement to compare it with.</p>
+        <p class="cav">Some well-known theorems are assumed, not proved. The project labels them.</p>
+        <p class="srcs"><a href="https://google-deepmind.github.io/formal-papers/data/manifest.json" target="_blank" rel="noopener">24,831 papers</a> · <a href="https://github.com/google-deepmind/formal-papers#formalization-accuracy-expect-mistakes" target="_blank" rel="noopener">&quot;Expect Mistakes&quot;</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/facebookresearch/atlas-lean" target="_blank" rel="noopener">ATLAS</a></h3>
+        <p class="lead-by">Meta</p>
+        <p class="what">A growing Lean library built mostly by AI agents. It began with 26 open-access textbooks.</p>
+        <p class="versus"><b>Compared with us:</b> Reviewers compare each statement with its source. Works from books so far, not papers.</p>
+        <p class="srcs"><a href="https://arxiv.org/abs/2605.29955" target="_blank" rel="noopener">45,000+ declarations in the first version</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/AxiomMath/Stacks" target="_blank" rel="noopener">The Stacks Project in Lean</a></h3>
+        <p class="lead-by">Axiom Math, from the Stacks Project started by Johan de Jong</p>
+        <p class="what">A Lean version of a reference work on algebraic geometry of roughly 7,500 pages, written largely by AI.</p>
+        <p class="versus"><b>Compared with us:</b> One very large source. One part is reviewed by people, and the rest most needs review.</p>
+        <p class="srcs"><a href="https://axiommath.ai/research/the-stacks-project-formalized/" target="_blank" rel="noopener">Some 16 million lines</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://mathlib-initiative.org/formal-frontier/" target="_blank" rel="noopener">Formal Frontier</a></h3>
+        <p class="lead-by">The Mathlib Initiative</p>
+        <p class="what">Sets shared standards for AI-made formal maths, with open tools and a plan to formalise 20 textbooks.</p>
+        <p class="versus"><b>Compared with us:</b> Its reporting format, formalization.yaml, is one we should use and not reinvent.</p>
+        <p class="srcs"><a href="https://mathlib-initiative.org/roadmap/" target="_blank" rel="noopener">Roadmap</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://x.com/jdlichtman/status/2097182834985168992" target="_blank" rel="noopener">Mathematics Autoformalization Project</a></h3>
+        <p class="lead-by">Jared Duker Lichtman</p>
+        <p class="what">Announced in September 2026 with the aim of translating all known maths into formal code.</p>
+        <p class="versus"><b>Compared with us:</b> The largest version of the same goal.</p>
+        <p class="cav">We found no project site or later update.</p>
+        <p class="srcs"><a href="https://terrytao.wordpress.com/2026/10/09/what-mathematicians-should-know-about-the-lean-theorem-proverquestions-of-reliability-and-ai/" target="_blank" rel="noopener">Described on Terence Tao&#x27;s blog</a></p>
+      </article>
+      </div>
+    </section>
+
+    <section class="rel-group" id="fidelity" aria-labelledby="fidelity-h">
+      <h2 id="fidelity-h">Does the Lean say what the paper says?</h2>
+      <p class="rel-intro">Lean can check a proof, but not whether the statement is the right one. This is the problem our two-version idea is about.</p>
+      <div class="projects">
+      <article class="proj glass">
+        <h3><a href="https://arxiv.org/abs/2610.32919" target="_blank" rel="noopener">SemantEq</a></h3>
+        <p class="lead-by">Xinrui Li, Pawan Sasanka Ammanamanchi and co-authors</p>
+        <p class="what">Shows that proving two statements equivalent is not enough, because any two true theorems are equivalent. It accepts only proofs that turn one statement into the other by allowed steps.</p>
+        <p class="versus"><b>Compared with us:</b> A direct challenge to our plan. We would need a rule like this one.</p>
+        <p class="srcs"><a href="https://arxiv.org/abs/2610.32919" target="_blank" rel="noopener">Preprint, Oct 2026</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://arxiv.org/abs/2611.31571" target="_blank" rel="noopener">Entailment graphs</a></h3>
+        <p class="lead-by">Umut A. Acar and Eli Goldweber, Amazon Web Services</p>
+        <p class="what">Writes several formal versions of a statement, orders them from weakest to strongest, and asks an AI small yes-or-no questions to pick a safe one.</p>
+        <p class="versus"><b>Compared with us:</b> Our draft protocol uses this idea when two versions disagree.</p>
+        <p class="cav">Tested on cloud security rules, not on maths.</p>
+        <p class="srcs"><a href="https://arxiv.org/abs/2611.31571" target="_blank" rel="noopener">Preprint, Nov 2026</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://arxiv.org/abs/2604.25031" target="_blank" rel="noopener">Roundtrip verification</a></h3>
+        <p class="lead-by">Daneshvar Amrollahi, Jerry Lopez and Clark Barrett</p>
+        <p class="what">Turns text into logic, back into words, and into logic again, then checks that the two formal versions agree.</p>
+        <p class="versus"><b>Compared with us:</b> Also compares two formal versions, but the second is made from the first, so they are not independent.</p>
+        <p class="cav">Tested on legal codes, not on maths.</p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/d630537fc4402cfa3ebbc7450a0cac91-Abstract-Conference.html" target="_blank" rel="noopener">BEq</a></h3>
+        <p class="lead-by">Qi Liu and co-authors</p>
+        <p class="what">An automatic test of whether two formal statements are equivalent, designed to agree with human judgement.</p>
+        <p class="versus"><b>Compared with us:</b> An earlier form of the comparison step.</p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/marcusm117/ProofNet-Verified" target="_blank" rel="noopener">ProofNet-Verified</a></h3>
+        <p class="lead-by">One An, Marcus Min, Xujie Si and Osbert Bastani</p>
+        <p class="what">Checked a widely used test set and found that more than half of its formal statements did not match the originals. They released a corrected set.</p>
+        <p class="versus"><b>Compared with us:</b> Strong evidence that the problem is real.</p>
+        <p class="srcs"><a href="https://neurips.cc/virtual/2026/poster/139101" target="_blank" rel="noopener">56% unfaithful</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://arxiv.org/abs/2611.30361" target="_blank" rel="noopener">LeanReviewBench</a></h3>
+        <p class="lead-by">Ruichen Qiu, Hao Shen, Lihong Zhi and Xiao-Shan Gao</p>
+        <p class="what">Tests whether AI reviewers can tell if a statement in a real Lean project matches its source.</p>
+        <p class="versus"><b>Compared with us:</b> Tests the main alternative to ours: one careful reader in place of two writers.</p>
+        <p class="srcs"><a href="https://arxiv.org/abs/2611.30361" target="_blank" rel="noopener">Best model right about 83% of the time</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://arxiv.org/abs/2610.08144" target="_blank" rel="noopener">Navier–Stokes lost in translation</a></h3>
+        <p class="lead-by">Alexander Bastounis, Fabian Circelli and Anders C. Hansen</p>
+        <p class="what">Argues that OpenAI&#x27;s Lean proof about fluid flow does not correspond to its written proof.</p>
+        <p class="versus"><b>Compared with us:</b> A warning for us too: two matching versions do not prove that the text was understood.</p>
+        <p class="cav">A critical preprint. It does not say that the Lean proof is wrong.</p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://doi.org/10.5281/zenodo.24988499" target="_blank" rel="noopener">Coracle audit of Formal Papers</a></h3>
+        <p class="lead-by">Jon McBee</p>
+        <p class="what">Compared 30 Formal Papers entries with their sources, choosing ones where Lean says the paper has an error. It found all 30 faithful overall.</p>
+        <p class="versus"><b>Compared with us:</b> Compares Lean with the paper, not two Lean versions with each other.</p>
+        <p class="cav">Not a random sample of the whole collection.</p>
+        <p class="srcs"><a href="https://github.com/google-deepmind/formal-papers-2026/issues/26" target="_blank" rel="noopener">Discussion with the maintainers</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/saluca-labs/formal-papers-audit" target="_blank" rel="noopener">Formal Papers metadata audit</a></h3>
+        <p class="lead-by">Saluca Labs</p>
+        <p class="what">Counted what each Formal Papers record says about review. Nearly all were reviewed by AI agents, not people.</p>
+        <p class="versus"><b>Compared with us:</b> Shows where a second, independent check might help.</p>
+        <p class="cav">Made by AI agents, and it did not check the maths.</p>
+        <p class="srcs"><a href="https://github.com/saluca-labs/formal-papers-audit" target="_blank" rel="noopener">24,806 of 24,807 marked &quot;agent-reviewed&quot;</a></p>
+      </article>
+      </div>
+    </section>
+
+    <section class="rel-group" id="conjectures" aria-labelledby="conjectures-h">
+      <h2 id="conjectures-h">Conjectures and test problems</h2>
+      <p class="rel-intro">Problems stated in Lean, some solved and some still open. They are often used to test AI.</p>
+      <div class="projects">
+      <article class="proj glass">
+        <h3><a href="https://github.com/google-deepmind/formal-conjectures" target="_blank" rel="noopener">Formal Conjectures</a></h3>
+        <p class="lead-by">Google DeepMind and community</p>
+        <p class="what">Open conjectures and solved problems stated in Lean, so that people and AI can try to prove them.</p>
+        <p class="versus"><b>Compared with us:</b> Shares the hard part, which is getting the statement right. It relies on human review.</p>
+        <p class="srcs"><a href="https://google-deepmind.github.io/formal-conjectures/" target="_blank" rel="noopener">2,362 open and 3,868 solved statements</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/teorth/erdosproblems" target="_blank" rel="noopener">Erdős problems database</a></h3>
+        <p class="lead-by">Kept in Terence Tao&#x27;s GitHub account; the site is by Thomas Bloom</p>
+        <p class="what">A public table of what is known about each Erdős problem, including what exists in Lean.</p>
+        <p class="versus"><b>Compared with us:</b> A good example of a shared status table.</p>
+        <p class="srcs"><a href="https://github.com/teorth/erdosproblems/blob/main/STATISTICS.md" target="_blank" rel="noopener">1,107 of 1,221 problems stated in Lean</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://epoch.ai/benchmarks/frontiermath-erdos" target="_blank" rel="noopener">FrontierMath Erdős</a></h3>
+        <p class="lead-by">Epoch AI, with problems chosen by Thomas Bloom</p>
+        <p class="what">Erdős problems that were unsolved in August 2026, stated in Lean as a test for AI.</p>
+        <p class="srcs"><a href="https://epoch.ai/benchmarks/frontiermath-erdos" target="_blank" rel="noopener">26 of 68 listed as solved by 16 Dec 2026</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/trishullab/PutnamBench" target="_blank" rel="noopener">PutnamBench</a></h3>
+        <p class="lead-by">George Tsoukalas and co-authors</p>
+        <p class="what">University competition problems formalised by hand, with a public leaderboard for AI provers.</p>
+        <p class="srcs"><a href="https://github.com/trishullab/PutnamBench" target="_blank" rel="noopener">672 problems in Lean 4</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://arxiv.org/abs/2511.03108" target="_blank" rel="noopener">miniF2F</a></h3>
+        <p class="lead-by">Kunhao Zheng and co-authors; version 2 by Azim Ospanov and co-authors</p>
+        <p class="what">School and olympiad problems for AI provers. A 2025 review found many mismatches with the originals and released a corrected version.</p>
+        <p class="srcs"><a href="https://arxiv.org/abs/2109.00110" target="_blank" rel="noopener">Original paper</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://1000-plus.github.io/" target="_blank" rel="noopener">Theorem lists: 100 and 1000+</a></h3>
+        <p class="lead-by">Started by Freek Wiedijk</p>
+        <p class="what">Two public lists of well-known theorems, showing which have been formalised and in which system.</p>
+        <p class="srcs"><a href="https://www.cs.ru.nl/~freek/100/" target="_blank" rel="noopener">All 100 on the first list are done in Lean</a></p>
+      </article>
+      </div>
+    </section>
+
+    <section class="rel-group" id="libraries" aria-labelledby="libraries-h">
+      <h2 id="libraries-h">Libraries and shared tools</h2>
+      <p class="rel-intro">What everyone here builds on.</p>
+      <div class="projects">
+      <article class="proj glass">
+        <h3><a href="https://mathlib.org/" target="_blank" rel="noopener">Mathlib</a></h3>
+        <p class="lead-by">Lean community</p>
+        <p class="what">The main maths library for Lean 4, written and reviewed by a large community.</p>
+        <p class="versus"><b>Compared with us:</b> The foundation we would build on. Its high bar means AI-made proofs should not be expected to go straight in.</p>
+        <p class="srcs"><a href="https://mathlib.org/mathlib_stats.html" target="_blank" rel="noopener">300,214 theorems, 772 contributors</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://palomar-registry.org/" target="_blank" rel="noopener">Palomar</a></h3>
+        <p class="lead-by">Incubated by the Lean FRO and ICARM</p>
+        <p class="what">A public registry of finished Lean results. It rechecks each proof, then an AI judges whether the statement matches the claim in words.</p>
+        <p class="versus"><b>Compared with us:</b> A place where finished work could be registered.</p>
+        <p class="cav">Registration is not peer review.</p>
+        <p class="srcs"><a href="https://data.palomar-registry.org/api/v1/results" target="_blank" rel="noopener">3,832 results</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/LeanPool/lean-pool" target="_blank" rel="noopener">Lean Pool</a></h3>
+        <p class="lead-by">Created by Vasily Ilin and Justin Asher</p>
+        <p class="what">An archive that keeps finished Lean projects working as Lean changes.</p>
+        <p class="versus"><b>Compared with us:</b> A possible long-term home for finished papers.</p>
+        <p class="srcs"><a href="https://github.com/LeanPool/lean-pool" target="_blank" rel="noopener">589 projects</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://www.cslib.io/" target="_blank" rel="noopener">CSLib</a></h3>
+        <p class="lead-by">Clark Barrett and co-authors</p>
+        <p class="what">A shared Lean library for computer science. A larger companion, cslib-frontier, invites people to bring an AI agent.</p>
+        <p class="srcs"><a href="https://www.cslib.io/cslib-frontier/" target="_blank" rel="noopener">cslib-frontier</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://lean-lang.org/doc/reference/latest/releases/v4.35.0/" target="_blank" rel="noopener">Comparator</a></h3>
+        <p class="lead-by">Lean developers</p>
+        <p class="what">Checks that a proof establishes exactly the statement it was given. It is now built into Lean.</p>
+        <p class="versus"><b>Compared with us:</b> We would use it. It cannot tell whether the statement matches the paper.</p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://arena.lean-lang.org/" target="_blank" rel="noopener">Lean Kernel Arena</a></h3>
+        <p class="lead-by">Lean developers</p>
+        <p class="what">Tests the separate programs that recheck Lean proofs, so that trust does not rest on one checker.</p>
+        <p class="versus"><b>Compared with us:</b> Double-checking, but for proofs and not for statements.</p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/mathlib-initiative/literature-links" target="_blank" rel="noopener">Literature Links</a></h3>
+        <p class="lead-by">Mathlib Initiative</p>
+        <p class="what">A small open format for linking passages in papers to Lean statements.</p>
+        <p class="versus"><b>Compared with us:</b> Another format to adopt.</p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://www.isa-afp.org/" target="_blank" rel="noopener">Libraries in other systems</a></h3>
+        <p class="lead-by">Isabelle, Rocq, HOL Light, Metamath, Mizar and Agda communities</p>
+        <p class="what">Lean is not the only system. The Archive of Formal Proofs is a refereed collection in Isabelle, and others have run for decades.</p>
+        <p class="srcs"><a href="https://www.isa-afp.org/" target="_blank" rel="noopener">Isabelle</a> · <a href="https://math-comp.github.io/" target="_blank" rel="noopener">Rocq</a> · <a href="https://hol-light.github.io/" target="_blank" rel="noopener">HOL Light</a> · <a href="https://us.metamath.org/" target="_blank" rel="noopener">Metamath</a> · <a href="https://mizar.uwb.edu.pl/" target="_blank" rel="noopener">Mizar</a> · <a href="https://unimath.github.io/agda-unimath/" target="_blank" rel="noopener">Agda</a></p>
+      </article>
+      </div>
+    </section>
+
+    <section class="rel-group" id="human" aria-labelledby="human-h">
+      <h2 id="human-h">Led by people</h2>
+      <p class="rel-intro">Open projects where mathematicians plan the work and many people contribute.</p>
+      <div class="projects">
+      <article class="proj glass">
+        <h3><a href="https://github.com/teorth/equational_theories" target="_blank" rel="noopener">Equational Theories Project</a></h3>
+        <p class="lead-by">Launched by Terence Tao</p>
+        <p class="what">An online collaboration that worked out how 4,694 simple algebraic laws relate, with every proof checked in Lean.</p>
+        <p class="versus"><b>Compared with us:</b> Shows that a large open group can work together when a computer checks every proof.</p>
+        <p class="srcs"><a href="https://arxiv.org/abs/2512.07087" target="_blank" rel="noopener">22,028,942 implications settled</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/ImperialCollegeLondon/FLT" target="_blank" rel="noopener">Fermat&#x27;s Last Theorem at Imperial</a></h3>
+        <p class="lead-by">Kevin Buzzard</p>
+        <p class="what">A human-led Lean proof by a modern route, separate from the AI-made one below.</p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/teorth/pfr" target="_blank" rel="noopener">Polynomial Freiman–Ruzsa</a></h3>
+        <p class="lead-by">Terence Tao, Yaël Dillies and Bhavik Mehta</p>
+        <p class="what">A Lean proof of Marton&#x27;s conjecture. The original goal is met, and extensions continue.</p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/fpvandoorn/carleson" target="_blank" rel="noopener">Carleson&#x27;s theorem</a></h3>
+        <p class="lead-by">Floris van Doorn</p>
+        <p class="what">A Lean proof about when Fourier series converge, finished in under 13 months.</p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/AlexKontorovich/PrimeNumberTheoremAnd" target="_blank" rel="noopener">PNT+</a></h3>
+        <p class="lead-by">Alex Kontorovich and Terence Tao</p>
+        <p class="what">The prime number theorem and results that go beyond it.</p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://boinc.berkeley.edu/" target="_blank" rel="noopener">GIMPS, BOINC and Folding@home</a></h3>
+        <p class="lead-by">Volunteer computing communities</p>
+        <p class="what">The projects behind the &quot;@home&quot; idea, where people lend spare computer time to science.</p>
+        <p class="versus"><b>Compared with us:</b> GIMPS also rechecks its results, a good precedent for doing important work twice.</p>
+        <p class="srcs"><a href="https://www.mersenne.org/" target="_blank" rel="noopener">GIMPS</a> · <a href="https://foldingathome.org/" target="_blank" rel="noopener">Folding@home</a></p>
+      </article>
+      </div>
+    </section>
+
+    <section class="rel-group" id="ai" aria-labelledby="ai-h">
+      <h2 id="ai-h">Big proofs made by AI</h2>
+      <p class="rel-intro">Landmark results written in Lean mostly by AI agents.</p>
+      <div class="projects">
+      <article class="proj glass">
+        <h3><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener">Riemann hypothesis</a></h3>
+        <p class="lead-by">Levent Alpöge with Anthropic&#x27;s Claude</p>
+        <p class="what">A Lean proof announced in November 2026. The Lean FRO and the Mathlib Initiative certified both the statement and the proof.</p>
+        <p class="versus"><b>Compared with us:</b> The reverse of our case: a formal proof that came before any written paper.</p>
+        <p class="cav">Explanations for human readers are still in progress.</p>
+        <p class="srcs"><a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/" target="_blank" rel="noopener">Announcement and checks</a> · <a href="https://arxiv.org/abs/2612.08225" target="_blank" rel="noopener">Human review effort</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/anthropics/fermats-last-theorem" target="_blank" rel="noopener">Fermat&#x27;s Last Theorem</a></h3>
+        <p class="lead-by">Anthropic</p>
+        <p class="what">The first complete computer-checked proof, written by dozens of Claude agents in 11 days.</p>
+        <p class="srcs"><a href="https://www.anthropic.com/research/formalizing-fermats-last-theorem" target="_blank" rel="noopener">About 13 million lines</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/AxiomMath/CFSG" target="_blank" rel="noopener">Classification of finite simple groups</a></h3>
+        <p class="lead-by">Axiom Math</p>
+        <p class="what">A Lean proof of a result first spread over more than 500 articles.</p>
+        <p class="versus"><b>Compared with us:</b> Shows that formalising papers can expose errors in them.</p>
+        <p class="cav">We found no published independent recheck of the whole proof.</p>
+        <p class="srcs"><a href="https://axiommath.ai/research/the-enormous-theorem-formalized/" target="_blank" rel="noopener">34 notable departures from the published record</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/math-inc/Sphere-Packing-Lean" target="_blank" rel="noopener">Sphere packing</a></h3>
+        <p class="lead-by">Started by Maryna Viazovska and Sidharth Hariharan; finished by Math, Inc.&#x27;s Gauss agent</p>
+        <p class="what">Proofs of the best ways to pack spheres in 8 and 24 dimensions.</p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/frenzymath/PoincareConjecture" target="_blank" rel="noopener">Poincaré conjecture</a></h3>
+        <p class="lead-by">Zhiyuan Zhang, Axel Delaval, Leheng Chen, Bin Dong and co-authors</p>
+        <p class="what">A landmark result about three-dimensional shapes. Mathematicians wrote the plan and AI agents did the proofs.</p>
+        <p class="srcs"><a href="https://arxiv.org/abs/2610.08329" target="_blank" rel="noopener">Preprint, Oct 2026</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/calr3/ternary-goldbach" target="_blank" rel="noopener">Ternary Goldbach</a></h3>
+        <p class="lead-by">The calr3 repository, with H. A. Helfgott</p>
+        <p class="what">Every odd number above 5 is a sum of three primes, given two published numerical results taken as assumptions.</p>
+        <p class="versus"><b>Compared with us:</b> Close to our aim: one written proof, formalised in full.</p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://github.com/openai/NavierStokesAndEuler" target="_blank" rel="noopener">Navier–Stokes with a force</a></h3>
+        <p class="lead-by">OpenAI</p>
+        <p class="what">A claimed proof that smooth fluid flow, pushed by a smooth force, can break down.</p>
+        <p class="versus"><b>Compared with us:</b> The match between its written and Lean versions is disputed.</p>
+        <p class="srcs"><a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener">Announcement</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://arxiv.org/abs/2605.22763" target="_blank" rel="noopener">AlphaProof and AlphaProof Nexus</a></h3>
+        <p class="lead-by">Google DeepMind</p>
+        <p class="what">AI systems that search for Lean proofs, first of olympiad problems and then of open research problems.</p>
+        <p class="srcs"><a href="https://arxiv.org/abs/2605.22763" target="_blank" rel="noopener">9 of 353 open Erdős problems</a> · <a href="https://www.nature.com/articles/s41586-025-09833-y" target="_blank" rel="noopener">AlphaProof in Nature</a></p>
+      </article>
+      </div>
+    </section>
+
+    <section class="rel-group" id="funding" aria-labelledby="funding-h">
+      <h2 id="funding-h">Funding and programmes</h2>
+      <p class="rel-intro">Who pays for this work.</p>
+      <div class="projects">
+      <article class="proj glass">
+        <h3><a href="https://www.renaissancephilanthropy.org/ai-for-math-fund-2026-projects" target="_blank" rel="noopener">AI for Math Fund</a></h3>
+        <p class="lead-by">Renaissance Philanthropy, with XTX Markets</p>
+        <p class="what">Grants for open AI tools, data and research in maths.</p>
+        <p class="versus"><b>Compared with us:</b> One 2026 grant is for reliable equivalence checking, very close to our central step.</p>
+        <p class="srcs"><a href="https://www.renaissancephilanthropy.org/reliable-equivalence-checking-for-autoformalization" target="_blank" rel="noopener">That grant</a></p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/ai-for-math/" target="_blank" rel="noopener">AI for Math Initiative</a></h3>
+        <p class="lead-by">Google DeepMind and Google.org</p>
+        <p class="what">Money and access to Google&#x27;s AI tools for five research institutions.</p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://lean-lang.org/fro/about/" target="_blank" rel="noopener">Lean FRO</a></h3>
+        <p class="lead-by">Led by Leonardo de Moura</p>
+        <p class="what">The non-profit that develops Lean itself.</p>
+      </article>
+      <article class="proj glass">
+        <h3><a href="https://www.darpa.mil/research/programs/expmath-exponential-mathematics" target="_blank" rel="noopener">expMath</a></h3>
+        <p class="lead-by">DARPA, US government</p>
+        <p class="what">A research programme to build an AI co-author for maths.</p>
+      </article>
+      </div>
+    </section>
+
+    <p class="note">Every link was opened on 22 Dec 2026, and numbers are as shown that day. They come from the projects themselves, and we have not checked them independently. "We found no" means that we looked and did not find it, not that it does not exist. If something is missing or wrong, please <a href="https://github.com/BioAGI-org/FormalAtHome/issues" target="_blank" rel="noopener">tell us on GitHub</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="foot-base">Formal@Home is a mockup · <a href="index.html">Back to the site</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

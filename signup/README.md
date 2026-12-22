@@ -1,5 +1,8 @@
 # Early-access list
 
+**Switched off on 22 Dec 2026, with no sign-ups.** The pages no longer have the forms. This file is
+kept in case the list is wanted again.
+
 A small service that keeps the Formal@Home early-access list. The sign-up form at the bottom of
 `index.html` and the removal form on `privacy.html` talk to it through `/api`. It is one Python
 file, `app.py`, that uses only the standard library and saves to SQLite. It sends no emails. It is

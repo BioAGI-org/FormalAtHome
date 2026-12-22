@@ -935,3 +935,26 @@ textarea.su-input { resize: vertical; min-height: 84px; line-height: 1.45; }
 .hbar .rng { color: var(--text-2); font-weight: 500; margin-left: .6em; }
 .more { margin: 20px auto 0; display: flex; }
 .more[hidden] { display: none; }
+
+/* ---------- related work page ---------- */
+.related h1 { font-size: clamp(30px, 4.4vw, 50px); font-weight: 800; margin: 14px 0 16px; letter-spacing: -0.035em; text-wrap: balance; }
+.related .callout h2 { font-size: 20px; margin-bottom: 10px; }
+.related .callout ul { color: var(--text-2); font-size: 15.5px; padding-left: 20px; margin: 0; max-width: 900px; }
+.related .callout li + li { margin-top: 8px; }
+.related .callout a, .related .note a { color: var(--text); text-underline-offset: 3px; }
+.rel-nav { margin: 28px 0 0; }
+.rel-nav a { border: 1px solid var(--border-hi); background: var(--panel); padding: 7px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--text-2); text-decoration: none; }
+.rel-nav a:hover { color: var(--text); }
+.rel-group { margin-top: 56px; scroll-margin-top: calc(var(--nav-h) + 16px); }
+.rel-group h2 { font-size: clamp(22px, 2.6vw, 30px); }
+.rel-intro { color: var(--text-2); margin: 8px 0 18px; max-width: 760px; }
+.related .proj { animation: none; }
+.related .proj h3 a { color: var(--text); text-underline-offset: 3px; text-decoration-color: var(--border-hi); }
+.proj .versus { font-size: 14px; color: var(--text-2); }
+.proj .versus b { color: var(--text); }
+.proj .srcs { font-size: 12.5px; color: var(--muted); margin-top: auto; padding-top: 4px; }
+.proj .srcs a { color: var(--text-2); text-underline-offset: 3px; }
+.related > .note { margin-top: 48px; }
+.paused { max-width: 760px; margin: 24px 0 0; padding: 12px 18px; border: 1px solid var(--border-hi); border-radius: 14px; background: var(--panel); color: var(--text-2); font-size: 15.5px; }
+.paused strong, .paused a { color: var(--text); }
+.paused a { text-underline-offset: 3px; }
